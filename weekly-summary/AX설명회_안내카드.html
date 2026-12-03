@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans KR",sans-serif;background:#ddd;padding:40px;display:flex;gap:40px;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.card{width:1080px;height:1350px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:84px 84px 72px}
+
+/* ---------- A: 라이트 · 블루 ---------- */
+.a{background:#f7f6f2;color:#16181d}
+.a .eyebrow{display:flex;gap:12px;align-items:center;font-size:24px;font-weight:700;letter-spacing:.04em;color:#2f5bea}
+.a .eyebrow i{width:44px;height:4px;background:#2f5bea;border-radius:2px}
+.a h1{font-size:104px;font-weight:900;line-height:1.08;letter-spacing:-.035em;margin-top:30px}
+.a h1 b{color:#2f5bea}
+.a .who{margin-top:26px;display:inline-flex;align-self:flex-start;font-size:30px;font-weight:700;background:#16181d;color:#fff;border-radius:999px;padding:12px 28px}
+.a .agenda{margin-top:56px;display:flex;flex-direction:column;gap:20px}
+.a .item{background:#fff;border:1px solid #e4e2dc;border-radius:24px;padding:32px 36px;display:flex;gap:26px}
+.a .num{flex:none;width:58px;height:58px;border-radius:16px;background:#2f5bea;color:#fff;font-size:30px;font-weight:900;display:grid;place-items:center}
+.a .item h2{font-size:38px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.a .item p{font-size:26px;color:#5b5d63;margin-top:8px;line-height:1.5}
+.a .chip{display:inline-block;margin-top:14px;font-size:22px;font-weight:700;color:#2f5bea;background:#eaf0ff;border-radius:10px;padding:6px 14px}
+.a .when{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.a .slot{border:2px solid #16181d;border-radius:22px;padding:22px 28px}
+.a .slot .d{font-size:44px;font-weight:900;letter-spacing:-.02em}
+.a .slot .d small{font-size:30px;font-weight:700;margin-left:4px}
+.a .slot .t{font-size:28px;font-weight:500;color:#5b5d63;margin-top:2px}
+.a .place{grid-column:1/3;display:flex;justify-content:space-between;font-size:26px;color:#5b5d63;padding:4px 6px 0}
+.a .place b{color:#16181d}
+.a .must{margin-top:22px;background:#2f5bea;color:#fff;border-radius:22px;padding:26px 32px;font-size:31px;font-weight:700;display:flex;gap:16px;align-items:center}
+.a .must em{font-style:normal;background:#fff;color:#2f5bea;border-radius:10px;padding:4px 12px;font-size:24px;font-weight:900;flex:none}
+
+/* ---------- B: 다크 · 레드 ---------- */
+.b{background:#121318;color:#f3f2ee}
+.b::before{content:"";position:absolute;right:-220px;top:-220px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,#ff3b3b55,#ff3b3b00 70%)}
+.b .eyebrow{font-size:24px;font-weight:700;letter-spacing:.08em;color:#ff5a4f;position:relative}
+.b h1{font-size:96px;font-weight:900;line-height:1.1;letter-spacing:-.035em;margin-top:26px;position:relative}
+.b .who{font-size:34px;font-weight:500;color:#b9b8b2;margin-top:18px}
+.b .who b{color:#fff}
+.b .agenda{margin-top:60px;border-top:1px solid #2c2d34}
+.b .item{display:flex;gap:30px;padding:36px 0;border-bottom:1px solid #2c2d34}
+.b .num{font-size:60px;font-weight:900;color:#ff5a4f;line-height:1;width:64px;flex:none}
+.b .item h2{font-size:40px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.b .item p{font-size:27px;color:#a9a8a2;margin-top:10px;line-height:1.5}
+.b .chip{display:inline-block;margin-top:14px;font-size:22px;font-weight:700;color:#ff8a80;border:1px solid #ff5a4f66;border-radius:10px;padding:5px 14px}
+.b .when{margin-top:auto;display:flex;gap:16px}
+.b .slot{flex:1;background:#1d1e25;border-radius:22px;padding:24px 28px}
+.b .slot .d{font-size:46px;font-weight:900}
+.b .slot .d small{font-size:30px;font-weight:700;margin-left:4px;color:#b9b8b2}
+.b .slot .t{font-size:28px;color:#b9b8b2;margin-top:2px}
+.b .place{margin-top:18px;font-size:26px;color:#a9a8a2}
+.b .place b{color:#fff}
+.b .must{margin-top:24px;background:#ff3b3b;color:#fff;border-radius:22px;padding:26px 32px;font-size:31px;font-weight:700}
+.b .must b{font-weight:900;text-decoration:underline;text-underline-offset:6px}
+</style></head><body>
+
+<section class="card a" id="a">
+  <div class="eyebrow"><i></i>WEEKLY SUMMARY · AX 도구 교육</div>
+  <h1>Product <b>AX</b><br>설명회</h1>
+  <div class="who">영업 · 편성 직군 대상</div>
+  <div class="agenda">
+    <div class="item"><div class="num">1</div><div>
+      <h2>편성 제안 툴 · 딜카드 메이커</h2>
+      <p>이런 점이 좋아졌어요! 이렇게 쓰시면 돼요.</p>
+      <span class="chip">▶ 실제 화면으로 약 12분 시연</span>
+    </div></div>
+    <div class="item"><div class="num">2</div><div>
+      <h2>AX 도구 사용 안내</h2>
+      <p>사용 방법부터 문의 · 개선 요청 창구까지 한 번에</p>
+    </div></div>
+  </div>
+  <div class="when">
+    <div class="slot"><div class="d">12/8<small>(화)</small></div><div class="t">13:30 – 14:30</div></div>
+    <div class="slot"><div class="d">12/9<small>(수)</small></div><div class="t">13:30 – 14:30</div></div>
+    <div class="place"><span>📍 <b>12층 강의장</b></span><span>두 날 모두 같은 내용이에요</span></div>
+  </div>
+  <div class="must"><em>필수</em>영업그룹 구성원은 양일 중 하루 꼭 참석해 주세요</div>
+</section>
+
+<section class="card b" id="b">
+  <div class="eyebrow">WEEKLY SUMMARY — AX 도구 교육</div>
+  <h1>Product AX 설명회</h1>
+  <div class="who"><b>영업 · 편성</b> 직군 대상</div>
+  <div class="agenda">
+    <div class="item"><div class="num">01</div><div>
+      <h2>편성 제안 툴 · 딜카드 메이커</h2>
+      <p>이런 점이 좋아졌어요! 이렇게 쓰시면 돼요.</p>
+      <span class="chip">실제 화면으로 약 12분 시연</span>
+    </div></div>
+    <div class="item"><div class="num">02</div><div>
+      <h2>AX 도구 사용 안내</h2>
+      <p>사용 방법부터 문의 · 개선 요청 창구까지 한 번에</p>
+    </div></div>
+  </div>
+  <div class="when">
+    <div class="slot"><div class="d">12/8<small>(화)</small></div><div class="t">13:30 – 14:30</div></div>
+    <div class="slot"><div class="d">12/9<small>(수)</small></div><div class="t">13:30 – 14:30</div></div>
+  </div>
+  <div class="place">📍 <b>12층 강의장</b> · 동일 아젠다로 2회 진행</div>
+  <div class="must">영업그룹 구성원은 <b>양일 중 하루 필수 참석</b></div>
+</section>
+</body></html>
