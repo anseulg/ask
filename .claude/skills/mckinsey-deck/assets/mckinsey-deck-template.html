@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, initial-scale=1.0" />
+  <title>Northstar SaaS - FY26 Margin Recovery Board Deck</title>
+  <style>
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy-4Regular"), local("Paperlogy Regular");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy-5Medium"), local("Paperlogy Medium");
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy-6SemiBold"), local("Paperlogy SemiBold");
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy-7Bold"), local("Paperlogy Bold");
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    :root {
+      --bg: #FFFFFF;
+      --surface-muted: #F8FAFC;
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #6B7280;
+      --line: #E5E7EB;
+      --line-mid: #CBD5E1;
+      --line-strong: #111827;
+      --navy: #0B3D91;
+      --navy-soft: #EEF3FA;
+      --font-sans: "Paperlogy", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Apple SD Gothic Neo", "Segoe UI", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: #E5E7EB;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 0;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: var(--bg);
+      padding: 32px 48px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(17, 24, 39, 0.12);
+      break-after: page;
+      page-break-after: always;
+    }
+
+    /* Header & Action Title */
+    .slide-header {
+      border-bottom: 1.5px solid var(--line-strong);
+      padding-bottom: 11px;
+      flex-shrink: 0;
+    }
+
+    .slide-kicker {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .slide-kicker-num {
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .action-title {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    /* Slide Body */
+    .slide-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 0 12px 0;
+      gap: 14px;
+    }
+
+    /* Balanced Full-Bleed Partner Grid */
+    .partner-grid-2 {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 6.4fr 5.6fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .partner-grid-2--bridge {
+      grid-template-columns: 6.5fr 5.5fr;
+    }
+
+    .exhibit-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      border-top: 1px solid var(--line-mid);
+      padding-top: 12px;
+    }
+
+    .exhibit-panel--divider {
+      border-left: 1px solid var(--line);
+      padding-left: 28px;
+    }
+
+    .exhibit-panel--full {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* Anchored Hero Stat Callout Directly Above Exhibit */
+    .hero-callout {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .hero-stat {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero-stat--ink {
+      color: var(--ink);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .exhibit-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .exhibit-subtitle {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    /* 3-Cell Anchored Hero Strip for Full-Width Exhibits */
+    .hero-strip-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      border-top: 1.5px solid var(--line-strong);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+      flex-shrink: 0;
+    }
+
+    .hero-strip-cell {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .hero-strip-cell + .hero-strip-cell {
+      border-left: 1px solid var(--line);
+      padding-left: 20px;
+    }
+
+    .hero-strip-val {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero-strip-val--ink {
+      color: var(--ink);
+    }
+
+    .hero-strip-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .hero-strip-note {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .svg-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Slide 1: SCQA Stack */
+    .scqa-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .scqa-row {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .scqa-row:first-child {
+      border-top: none;
+      padding-top: 2px;
+    }
+
+    .scqa-row--answer {
+      border-top: 2px solid var(--navy);
+      background: var(--navy-soft);
+      padding: 12px 14px;
+    }
+
+    .scqa-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding-top: 2px;
+    }
+
+    .scqa-row--answer .scqa-label {
+      color: var(--navy);
+    }
+
+    .scqa-text {
+      font-size: 14px;
+      line-height: 1.44;
+      color: var(--ink);
+    }
+
+    /* Slide 3: MECE Table */
+    .table-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .table-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    table.mece-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.mece-table th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      border-top: 2px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 11px 12px;
+      background: var(--surface-muted);
+    }
+
+    table.mece-table td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      vertical-align: middle;
+      line-height: 1.38;
+    }
+
+    table.mece-table th.num,
+    table.mece-table td.num {
+      text-align: right;
+    }
+
+    table.mece-table tr.total-row td {
+      font-weight: 700;
+      border-top: 1.5px solid var(--line-strong);
+      border-bottom: 2px solid var(--line-strong);
+      background: var(--navy-soft);
+      color: var(--ink);
+      padding: 13px 12px;
+    }
+
+    .accent-val {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .sub-meta {
+      color: var(--ink-muted);
+      font-size: 12px;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* 3-Column Hairline So-What Synthesis Strip */
+    .synthesis-strip {
+      border-top: 1.5px solid var(--line-strong);
+      padding-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      flex-shrink: 0;
+    }
+
+    .synthesis-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .synthesis-cell + .synthesis-cell {
+      border-left: 1px solid var(--line);
+      padding-left: 20px;
+    }
+
+    .synthesis-cell-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .synthesis-cell-text {
+      font-size: 12.5px;
+      line-height: 1.38;
+      color: var(--ink-secondary);
+    }
+
+    /* Subtle Source Footer */
+    .slide-source {
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: none;
+      }
+      .deck {
+        gap: 0;
+        padding: 0;
+      }
+      .slide {
+        box-shadow: none;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+
+    <!-- Slide 1: Executive Summary (SCQA Synthesis + Margin Trajectory Exhibit) -->
+    <section class="slide" data-slide-type="content" data-has-exhibit="true">
+      <header class="slide-header">
+        <div class="slide-kicker">
+          <span>Executive Summary</span>
+          <span class="slide-kicker-num">01 / 04</span>
+        </div>
+        <h2 class="action-title">Three operating levers restore gross margin to 76.0% and add $4.6M annual profit by Q4 FY26.</h2>
+      </header>
+
+      <div class="slide-body">
+        <div class="exhibit partner-grid-2">
+          <!-- Left: SCQA Spine with Anchored Hero Stat -->
+          <div class="exhibit-panel">
+            <div class="hero-callout">
+              <div class="hero-stat">+$4.6M</div>
+              <div class="hero-meta">
+                <div class="exhibit-title">Annual Run-Rate Gross Profit Lift</div>
+                <div class="exhibit-subtitle">SCQA decision frame on constant $68.0M ARR base</div>
+              </div>
+            </div>
+
+            <div class="scqa-stack">
+              <div class="scqa-row">
+                <div class="scqa-label">Situation</div>
+                <p class="scqa-text">Northstar expanded ARR 24% YoY to $68.0M in FY25 across 410 accounts.</p>
+              </div>
+              <div class="scqa-row">
+                <div class="scqa-label">Complication</div>
+                <p class="scqa-text">Gross margin fell 540 bps to 69.2% as onboarding labor (+$2.1M) and unreserved cloud (+$1.9M) surged.</p>
+              </div>
+              <div class="scqa-row">
+                <div class="scqa-label">Question</div>
+                <p class="scqa-text">How can Northstar restore 75%+ gross margin in 12 months without slowing ARR growth?</p>
+              </div>
+              <div class="scqa-row scqa-row--answer">
+                <div class="scqa-label">Answer</div>
+                <p class="scqa-text"><strong>Approve three MECE levers:</strong> cloud Savings Plans ($2.0M), onboarding templates ($1.4M), and legacy repricing ($1.2M) to reach $51.7M gross profit.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Gross Margin Trajectory Exhibit with Anchored Hero Stat -->
+          <div class="exhibit-panel exhibit-panel--divider">
+            <div class="hero-callout">
+              <div class="hero-stat hero-stat--ink">76.0%</div>
+              <div class="hero-meta">
+                <div class="exhibit-title">Gross Margin Trajectory, FY23 to FY26E (%)</div>
+                <div class="exhibit-subtitle">Reverses -540 bps erosion; +140 bps above FY24 peak</div>
+              </div>
+            </div>
+
+            <div class="svg-wrap">
+              <svg viewBox="0 0 510 315" role="img" aria-label="Gross margin trajectory from 74.8% in FY23 to 69.2% in FY25 and 76.0% target in FY26E">
+                <defs>
+                  <marker id="arrow-navy-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 1 L9 5 L0 9 Z" fill="#0B3D91" />
+                  </marker>
+                  <marker id="arrow-gray-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 1 L9 5 L0 9 Z" fill="#6B7280" />
+                  </marker>
+                </defs>
+
+                <!-- Target 75% Reference Line (60% = y268, 78% = y88 -> 10px per 1%) -->
+                <line x1="20" y1="118" x2="492" y2="118" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4" />
+                <text x="20" y="96" text-anchor="start" fill="#6B7280" font-size="12" font-weight="600">Board Floor: 75.0%</text>
+
+                <!-- Baseline Axis -->
+                <line x1="20" y1="268" x2="492" y2="268" stroke="#111827" stroke-width="1.3" />
+
+                <!-- Bar 1: FY23 74.8% -> y=120, h=148 -->
+                <rect x="44" y="120" width="74" height="148" fill="#D1D5DB" />
+                <text x="81" y="111" text-anchor="middle" fill="#4B5563" font-size="14" font-weight="700">74.8%</text>
+                <text x="81" y="290" text-anchor="middle" fill="#374151" font-size="13" font-weight="700">FY23</text>
+                <text x="81" y="306" text-anchor="middle" fill="#6B7280" font-size="12">Actual</text>
+
+                <!-- Bar 2: FY24 74.6% -> y=122, h=146 -->
+                <rect x="156" y="122" width="74" height="146" fill="#9CA3AF" />
+                <text x="193" y="111" text-anchor="middle" fill="#374151" font-size="14" font-weight="700">74.6%</text>
+                <text x="193" y="290" text-anchor="middle" fill="#374151" font-size="13" font-weight="700">FY24</text>
+                <text x="193" y="306" text-anchor="middle" fill="#6B7280" font-size="12">Actual</text>
+
+                <!-- Erosion Arrow FY24 -> FY25 (-540 bps) cleanly left of navy line -->
+                <path d="M234 132 L268 170" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#arrow-gray-1)" />
+                <rect x="234" y="128" width="82" height="24" rx="3" fill="#F8FAFC" stroke="#9CA3AF" stroke-width="1" />
+                <text x="275" y="144" text-anchor="middle" fill="#374151" font-size="12" font-weight="700">-540 bps</text>
+
+                <!-- Bar 3: FY25 69.2% -> y=176, h=92 -->
+                <rect x="272" y="176" width="74" height="92" fill="#111827" />
+                <text x="309" y="167" text-anchor="middle" fill="#111827" font-size="14" font-weight="700">69.2%</text>
+                <text x="309" y="228" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="600">$47.1M</text>
+                <text x="309" y="290" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">FY25</text>
+                <text x="309" y="306" text-anchor="middle" fill="#6B7280" font-size="12">Baseline</text>
+
+                <!-- Recovery Delta Arrow FY25 -> FY26E (+680 bps) anchored cleanly from right side of FY25 -->
+                <path d="M332 148 L332 54 L424 54 L424 84" fill="none" stroke="#0B3D91" stroke-width="1.6" marker-end="url(#arrow-navy-1)" />
+                <rect x="300" y="14" width="168" height="28" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+                <text x="384" y="33" text-anchor="middle" fill="#0B3D91" font-size="13" font-weight="700">+680 bps (+$4.6M)</text>
+
+                <!-- Bar 4: FY26E 76.0% -> y=108, h=160 -->
+                <rect x="387" y="108" width="74" height="160" fill="#0B3D91" />
+                <text x="424" y="99" text-anchor="middle" fill="#0B3D91" font-size="14" font-weight="700">76.0%</text>
+                <text x="424" y="193" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">$51.7M</text>
+                <text x="424" y="290" text-anchor="middle" fill="#0B3D91" font-size="13" font-weight="700">Q4 FY26E</text>
+                <text x="424" y="306" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="600">Target</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="synthesis-strip">
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Payback Speed</div>
+            <p class="synthesis-cell-text">4.2-month blended payback on $0.7M one-time implementation spend.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Execution Velocity</div>
+            <p class="synthesis-cell-text">61% of run-rate savings ($2.8M) captured within the first 180 days.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Board Decision</div>
+            <p class="synthesis-cell-text">Approve $0.7M budget today to execute Q1 AWS Savings Plan.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-source">
+        <span>Source: Northstar audited FY23-FY25 P&amp;L, FP&amp;A margin model (Dec 2025). All figures in constant USD.</span>
+        <span>Board Strategy Review</span>
+      </footer>
+    </section>
+
+    <!-- Slide 2: Dual-Exhibit Partner Grid (Waterfall Bridge + Internal vs. Pricing Driver Mix) -->
+    <section class="slide" data-slide-type="content" data-has-exhibit="true">
+      <header class="slide-header">
+        <div class="slide-kicker">
+          <span>Value Bridge &amp; Driver Mix</span>
+          <span class="slide-kicker-num">02 / 04</span>
+        </div>
+        <h2 class="action-title">Cloud optimization and onboarding automation drive 74% of the $4.6M profit recovery bridge.</h2>
+      </header>
+
+      <div class="slide-body">
+        <div class="exhibit partner-grid-2 partner-grid-2--bridge">
+          <!-- Left Exhibit 1A: Waterfall Bridge -->
+          <div class="exhibit-panel">
+            <div class="hero-callout">
+              <div class="hero-stat">+$4.6M</div>
+              <div class="hero-meta">
+                <div class="exhibit-title">FY25 to FY26 Gross Profit Bridge ($M)</div>
+                <div class="exhibit-subtitle">Constant $68.0M revenue base (+680 bps GM, zero new-ARR assumption)</div>
+              </div>
+            </div>
+
+            <div class="svg-wrap">
+              <svg viewBox="0 0 620 315" role="img" aria-label="Gross profit bridge waterfall from $47.1M to $51.7M across three levers">
+                <defs>
+                  <marker id="arrow-navy-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 1 L9 5 L0 9 Z" fill="#0B3D91" />
+                  </marker>
+                </defs>
+
+                <!-- Spanning Delta Bracket + Callout Box -->
+                <path d="M74 128 L74 36 L546 36 L546 58" fill="none" stroke="#0B3D91" stroke-width="1.5" marker-end="url(#arrow-navy-2)" />
+                <rect x="218" y="18" width="184" height="32" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+                <text x="310" y="39" text-anchor="middle" fill="#0B3D91" font-size="13.5" font-weight="700">+$4.6M (+680 bps)</text>
+
+                <!-- Baseline Axis (Axis floor $40M = y262, $54M = y66 -> 14px per $1M) -->
+                <line x1="16" y1="262" x2="604" y2="262" stroke="#111827" stroke-width="1.3" />
+
+                <!-- Bar 1: FY25 Actual $47.1M -> y = 262 - 7.1*14 = 163, h = 99 -->
+                <rect x="34" y="163" width="80" height="99" fill="#111827" />
+                <text x="74" y="151" text-anchor="middle" fill="#111827" font-size="14" font-weight="700">$47.1M</text>
+                <text x="74" y="217" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">69.2%</text>
+                <text x="74" y="284" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">FY25 Actual</text>
+                <text x="74" y="302" text-anchor="middle" fill="#6B7280" font-size="12">Baseline</text>
+
+                <!-- Connector 1->2 -->
+                <line x1="114" y1="163" x2="152" y2="163" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 2: Cloud +$2.0M -> y = 163 - 28 = 135, h = 28 -->
+                <rect x="152" y="135" width="80" height="28" fill="#0B3D91" />
+                <text x="192" y="124" text-anchor="middle" fill="#0B3D91" font-size="14" font-weight="700">+$2.0M</text>
+                <text x="192" y="284" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">Cloud Rate</text>
+                <text x="192" y="302" text-anchor="middle" fill="#6B7280" font-size="12">+295 bps</text>
+
+                <!-- Connector 2->3 -->
+                <line x1="232" y1="135" x2="270" y2="135" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 3: Onboarding +$1.4M -> y = 135 - 20 = 115, h = 20 -->
+                <rect x="270" y="115" width="80" height="20" fill="#0B3D91" />
+                <text x="310" y="104" text-anchor="middle" fill="#0B3D91" font-size="14" font-weight="700">+$1.4M</text>
+                <text x="310" y="284" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">Onboarding</text>
+                <text x="310" y="302" text-anchor="middle" fill="#6B7280" font-size="12">+205 bps</text>
+
+                <!-- Connector 3->4 -->
+                <line x1="350" y1="115" x2="388" y2="115" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 4: Repricing +$1.2M -> y = 115 - 17 = 98, h = 17 -->
+                <rect x="388" y="98" width="80" height="17" fill="#6B7280" />
+                <text x="428" y="87" text-anchor="middle" fill="#374151" font-size="14" font-weight="700">+$1.2M</text>
+                <text x="428" y="284" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">Repricing</text>
+                <text x="428" y="302" text-anchor="middle" fill="#6B7280" font-size="12">+180 bps</text>
+
+                <!-- Connector 4->5 -->
+                <line x1="468" y1="98" x2="506" y2="98" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- Bar 5: FY26 Target $51.7M -> y = 98, h = 164 -->
+                <rect x="506" y="98" width="80" height="164" fill="#111827" />
+                <text x="546" y="86" text-anchor="middle" fill="#111827" font-size="14" font-weight="700">$51.7M</text>
+                <text x="546" y="184" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">76.0%</text>
+                <text x="546" y="284" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">FY26 Target</text>
+                <text x="546" y="302" text-anchor="middle" fill="#6B7280" font-size="12">Run-Rate</text>
+
+                <!-- Scale Floor Note placed cleanly in open white space -->
+                <text x="310" y="250" text-anchor="middle" fill="#6B7280" font-size="12">Note: Axis starts at $40.0M baseline</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Exhibit 1B: Ranked Contribution & Execution Control Split -->
+          <div class="exhibit-panel exhibit-panel--divider">
+            <div class="hero-callout">
+              <div class="hero-stat">74%</div>
+              <div class="hero-meta">
+                <div class="exhibit-title">Lift From Internal Cost Control ($3.4M of $4.6M)</div>
+                <div class="exhibit-subtitle">Ranked lever share (%) separating internal cost vs. renewal pricing</div>
+              </div>
+            </div>
+
+            <div class="svg-wrap">
+              <svg viewBox="0 0 500 315" role="img" aria-label="Ranked horizontal bar chart showing 43% cloud, 30% onboarding, and 26% repricing">
+                <!-- Left vertical axis -->
+                <line x1="146" y1="16" x2="146" y2="198" stroke="#111827" stroke-width="1.2" />
+
+                <!-- Row 1: Cloud 43% ($2.0M) -->
+                <text x="136" y="42" text-anchor="end" fill="#111827" font-size="13" font-weight="700">1. Cloud Rate</text>
+                <text x="136" y="59" text-anchor="end" fill="#6B7280" font-size="12">Internal cost</text>
+                <rect x="146" y="28" width="182" height="34" fill="#0B3D91" />
+                <text x="336" y="49" fill="#0B3D91" font-size="13.5" font-weight="700">43% ($2.0M)</text>
+
+                <!-- Row 2: Onboarding 30% ($1.4M) -->
+                <text x="136" y="102" text-anchor="end" fill="#111827" font-size="13" font-weight="700">2. Onboarding</text>
+                <text x="136" y="119" text-anchor="end" fill="#6B7280" font-size="12">Internal labor</text>
+                <rect x="146" y="88" width="128" height="34" fill="#0B3D91" />
+                <text x="282" y="109" fill="#0B3D91" font-size="13.5" font-weight="700">30% ($1.4M)</text>
+
+                <!-- Internal Control Callout Bracket grouping Rows 1 & 2 -->
+                <path d="M430 28 L442 28 L442 122 L430 122" fill="none" stroke="#0B3D91" stroke-width="1.5" />
+                <rect x="448" y="44" width="48" height="62" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1" />
+                <text x="472" y="70" text-anchor="middle" fill="#0B3D91" font-size="14" font-weight="700">74%</text>
+                <text x="472" y="88" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="600">$3.4M</text>
+
+                <!-- Row 3: Legacy Repricing 26% ($1.2M) -->
+                <text x="136" y="164" text-anchor="end" fill="#111827" font-size="13" font-weight="700">3. Repricing</text>
+                <text x="136" y="181" text-anchor="end" fill="#6B7280" font-size="12">82 legacy accts</text>
+                <rect x="146" y="150" width="110" height="34" fill="#9CA3AF" />
+                <text x="264" y="171" fill="#374151" font-size="13.5" font-weight="700">26% ($1.2M)</text>
+
+                <!-- Bottom Benchmark Callout Box: Erosion vs Recovery -->
+                <rect x="4" y="218" width="492" height="86" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+                <text x="18" y="242" fill="#0B3D91" font-size="12" font-weight="700">MARGIN EROSION VS. RECOVERY BALANCE (BPS)</text>
+
+                <text x="18" y="268" fill="#374151" font-size="13" font-weight="700">FY25 Erosion: -540 bps</text>
+                <text x="18" y="288" fill="#6B7280" font-size="12">Cloud + onboarding drag</text>
+
+                <!-- Delta Arrow -->
+                <line x1="204" y1="264" x2="262" y2="264" stroke="#0B3D91" stroke-width="2" />
+                <polygon points="260,259 270,264 260,269" fill="#0B3D91" />
+                <text x="236" y="288" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="700">+140 bps net</text>
+
+                <text x="292" y="268" fill="#0B3D91" font-size="13" font-weight="700">FY26 Target: +680 bps</text>
+                <text x="292" y="288" fill="#374151" font-size="12">Restores 76.0% GM run-rate</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="synthesis-strip">
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Internal First</div>
+            <p class="synthesis-cell-text">Cloud and onboarding capture $3.4M without customer contract changes.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Flat-Base Safety</div>
+            <p class="synthesis-cell-text">Bridge holds revenue at $68.0M; FY26 ARR growth adds pure leverage.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Scoped Pricing</div>
+            <p class="synthesis-cell-text">Uplift applies only to 82 legacy 2022 accounts, protecting new-logo wins.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-source">
+        <span>Source: AWS Cost Explorer export (Nov 2025), CS time-tracking ledger (n = 184 launches), CRM renewal schedule.</span>
+        <span>Exhibit 1 of 3</span>
+      </footer>
+    </section>
+
+    <!-- Slide 3: MECE 3-Lever Impact Table with Anchored Hero Stat Strip -->
+    <section class="slide" data-slide-type="content" data-has-exhibit="true">
+      <header class="slide-header">
+        <div class="slide-kicker">
+          <span>MECE Lever Decomposition</span>
+          <span class="slide-kicker-num">03 / 04</span>
+        </div>
+        <h2 class="action-title">Each MECE lever carries distinct ownership and payback speed, led by Q1 cloud renegotiation.</h2>
+      </header>
+
+      <div class="slide-body">
+        <div class="exhibit exhibit-panel--full">
+          <!-- Anchored 3-Cell Hero Stat Strip -->
+          <div class="hero-strip-3">
+            <div class="hero-strip-cell">
+              <div class="hero-strip-val">+$4.6M</div>
+              <div>
+                <div class="hero-strip-label">Run-Rate Profit Lift</div>
+                <div class="hero-strip-note">+680 bps (3 levers)</div>
+              </div>
+            </div>
+            <div class="hero-strip-cell">
+              <div class="hero-strip-val hero-strip-val--ink">$0.7M</div>
+              <div>
+                <div class="hero-strip-label">One-Time Setup Cost</div>
+                <div class="hero-strip-note">4.2-mo blended payback</div>
+              </div>
+            </div>
+            <div class="hero-strip-cell">
+              <div class="hero-strip-val">1.2 mo</div>
+              <div>
+                <div class="hero-strip-label">Cloud Payback</div>
+                <div class="hero-strip-note">Zero product freeze</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full-Bleed MECE Exhibit Table -->
+          <div class="table-wrap">
+            <div class="table-header-bar">
+              <div class="exhibit-title">MECE Margin Levers by Impact, Cost, and Owner</div>
+              <div class="exhibit-subtitle">Compute, labor, pricing</div>
+            </div>
+
+            <table class="mece-table">
+              <thead>
+                <tr>
+                  <th style="width: 19%;">Lever</th>
+                  <th style="width: 37%;">Action</th>
+                  <th class="num" style="width: 10%;">Lift</th>
+                  <th class="num" style="width: 10%;">GM</th>
+                  <th class="num" style="width: 9%;">Cost</th>
+                  <th style="width: 15%;">Owner</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Cloud Rate</strong><span class="sub-meta">Compute</span></td>
+                  <td>Move 70% compute to 1-yr Savings Plans; idle staging off.</td>
+                  <td class="num accent-val">$2.0M</td>
+                  <td class="num">+295 bps</td>
+                  <td class="num">$0.2M</td>
+                  <td><strong>VP Infra</strong><span class="sub-meta">Q1-Q2</span></td>
+                </tr>
+                <tr>
+                  <td><strong>2. Onboarding</strong><span class="sub-meta">Labor</span></td>
+                  <td>Template sub-$50K launches (42h to 14h per rollout).</td>
+                  <td class="num accent-val">$1.4M</td>
+                  <td class="num">+205 bps</td>
+                  <td class="num">$0.4M</td>
+                  <td><strong>VP CS</strong><span class="sub-meta">Q1-Q3</span></td>
+                </tr>
+                <tr>
+                  <td><strong>3. Repricing</strong><span class="sub-meta">Renewals</span></td>
+                  <td>Retire 2022 tiers at renewal (+12% with analytics).</td>
+                  <td class="num accent-val">$1.2M</td>
+                  <td class="num">+180 bps</td>
+                  <td class="num">$0.1M</td>
+                  <td><strong>CRO</strong><span class="sub-meta">Q2-Q4</span></td>
+                </tr>
+                <tr class="total-row">
+                  <td>Total Plan</td>
+                  <td>Full MECE margin recovery</td>
+                  <td class="num accent-val">$4.6M</td>
+                  <td class="num">+680 bps</td>
+                  <td class="num">$0.7M</td>
+                  <td>CFO (FY26)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="synthesis-strip">
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Quick Win</div>
+            <p class="synthesis-cell-text">AWS plan repays $0.2M in 5 weeks.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">NRR Guardrail</div>
+            <p class="synthesis-cell-text">$50K+ ACV keeps white-glove setup.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Board Ask</div>
+            <p class="synthesis-cell-text">Approve $0.7M for Week 2 AWS sign-off.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-source">
+        <span>Source: AWS Enterprise quotes (Nov 2025), CS capacity model, Legal renewal review.</span>
+        <span>Exhibit 2 of 3</span>
+      </footer>
+    </section>
+
+    <!-- Slide 4: Phased Implementation Roadmap with Anchored Hero Stat Strip -->
+    <section class="slide" data-slide-type="content" data-has-exhibit="true">
+      <header class="slide-header">
+        <div class="slide-kicker">
+          <span>Implementation Roadmap</span>
+          <span class="slide-kicker-num">04 / 04</span>
+        </div>
+        <h2 class="action-title">Phased four-quarter rollout captures 61% of run-rate savings within 180 days with zero churn risk.</h2>
+      </header>
+
+      <div class="slide-body">
+        <div class="exhibit exhibit-panel--full">
+          <!-- Anchored 3-Cell Hero Stat Strip -->
+          <div class="hero-strip-3">
+            <div class="hero-strip-cell">
+              <div class="hero-strip-val">61%</div>
+              <div>
+                <div class="hero-strip-label">Savings Captured by Day 180</div>
+                <div class="hero-strip-note">$2.8M annualized run-rate at Q2 exit</div>
+              </div>
+            </div>
+            <div class="hero-strip-cell">
+              <div class="hero-strip-val hero-strip-val--ink">$4.6M</div>
+              <div>
+                <div class="hero-strip-label">Full Exit Run-Rate by Q4 FY26</div>
+                <div class="hero-strip-note">Lifts gross margin to 76.0% target</div>
+              </div>
+            </div>
+            <div class="hero-strip-cell">
+              <div class="hero-strip-val hero-strip-val--ink">4.6+</div>
+              <div>
+                <div class="hero-strip-label">Mandatory CSAT Stage-Gate</div>
+                <div class="hero-strip-note">Verified before scaling Q3 templates</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full-Bleed Quarterly Gantt SVG -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 1184 328" role="img" aria-label="Four-quarter execution roadmap across three workstreams with Day-180 milestone callout">
+              <!-- Column Headers -->
+              <rect x="0" y="0" width="1184" height="36" fill="#F8FAFC" />
+              <line x1="0" y1="0" x2="1184" y2="0" stroke="#111827" stroke-width="1.5" />
+              <line x1="0" y1="36" x2="1184" y2="36" stroke="#111827" stroke-width="1" />
+
+              <text x="14" y="23" fill="#374151" font-size="12.5" font-weight="700">WORKSTREAM &amp; OWNER</text>
+              <text x="415" y="23" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">Q1 FY26</text>
+              <text x="635" y="23" text-anchor="middle" fill="#0B3D91" font-size="13" font-weight="700">Q2 FY26 (Day 180)</text>
+              <text x="855" y="23" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">Q3 FY26</text>
+              <text x="1074" y="23" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">Q4 FY26</text>
+
+              <!-- Quarter Guides & Day-180 Vertical Gate -->
+              <line x1="305" y1="36" x2="305" y2="252" stroke="#E5E7EB" stroke-width="1" />
+              <line x1="525" y1="36" x2="525" y2="252" stroke="#E5E7EB" stroke-width="1" />
+              <line x1="745" y1="36" x2="745" y2="252" stroke="#0B3D91" stroke-width="1.4" stroke-dasharray="4 3" />
+              <line x1="965" y1="36" x2="965" y2="252" stroke="#E5E7EB" stroke-width="1" />
+
+              <!-- Row 1: Cloud -->
+              <text x="14" y="72" fill="#111827" font-size="14" font-weight="700">1. Cloud Rate &amp; Architecture</text>
+              <text x="14" y="92" fill="#6B7280" font-size="12">VP Infra | Target: $2.0M</text>
+              <rect x="318" y="54" width="198" height="34" rx="3" fill="#0B3D91" />
+              <text x="417" y="76" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">Sign 1-yr Savings Plan</text>
+              <rect x="532" y="54" width="200" height="34" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+              <text x="632" y="76" text-anchor="middle" fill="#0B3D91" font-size="12.5" font-weight="600">Auto-scale &amp; right-size</text>
+              <polygon points="738,71 745,64 752,71 745,78" fill="#111827" />
+              <line x1="0" y1="108" x2="1184" y2="108" stroke="#E5E7EB" stroke-width="1" />
+
+              <!-- Row 2: Onboarding -->
+              <text x="14" y="144" fill="#111827" font-size="14" font-weight="700">2. Tiered Onboarding Templates</text>
+              <text x="14" y="164" fill="#6B7280" font-size="12">VP CS | Target: $1.4M</text>
+              <rect x="336" y="126" width="180" height="34" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+              <text x="426" y="148" text-anchor="middle" fill="#0B3D91" font-size="12.5" font-weight="600">Build top-5 templates</text>
+              <rect x="532" y="126" width="204" height="34" rx="3" fill="#0B3D91" />
+              <text x="634" y="148" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">Pilot 30 mid-market</text>
+              <rect x="756" y="126" width="198" height="34" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1.2" />
+              <text x="855" y="148" text-anchor="middle" fill="#0B3D91" font-size="12.5" font-weight="600">Full rollout (14h target)</text>
+              <polygon points="958,143 965,136 972,143 965,150" fill="#111827" />
+              <line x1="0" y1="180" x2="1184" y2="180" stroke="#E5E7EB" stroke-width="1" />
+
+              <!-- Row 3: Legacy Repricing -->
+              <text x="14" y="216" fill="#111827" font-size="14" font-weight="700">3. Legacy Plan Repricing</text>
+              <text x="14" y="236" fill="#6B7280" font-size="12">CRO | Target: $1.2M</text>
+              <rect x="532" y="198" width="204" height="34" rx="3" fill="#4B5563" />
+              <text x="634" y="220" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">60-day notice &amp; bundle</text>
+              <rect x="756" y="198" width="414" height="34" rx="3" fill="#0B3D91" />
+              <text x="963" y="220" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">Execute renewal uplift across 82 legacy contracts</text>
+              <line x1="0" y1="252" x2="1184" y2="252" stroke="#111827" stroke-width="1.3" />
+
+              <!-- Cumulative Run-Rate Capture Strip -->
+              <rect x="0" y="262" width="1184" height="62" fill="#F8FAFC" />
+              <text x="14" y="289" fill="#111827" font-size="13.5" font-weight="700">Cumulative Run-Rate</text>
+              <text x="14" y="309" fill="#6B7280" font-size="12">Profit Captured ($M / %)</text>
+
+              <text x="415" y="290" text-anchor="middle" fill="#111827" font-size="16" font-weight="700">$1.3M</text>
+              <text x="415" y="310" text-anchor="middle" fill="#6B7280" font-size="12">28% of target</text>
+
+              <rect x="556" y="268" width="158" height="50" rx="3" fill="#EEF3FA" stroke="#0B3D91" stroke-width="1" />
+              <text x="635" y="290" text-anchor="middle" fill="#0B3D91" font-size="16" font-weight="700">$2.8M</text>
+              <text x="635" y="310" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="700">61% at Day 180</text>
+
+              <text x="855" y="290" text-anchor="middle" fill="#111827" font-size="16" font-weight="700">$3.9M</text>
+              <text x="855" y="310" text-anchor="middle" fill="#6B7280" font-size="12">85% of target</text>
+
+              <text x="1074" y="290" text-anchor="middle" fill="#0B3D91" font-size="16" font-weight="700">$4.6M</text>
+              <text x="1074" y="310" text-anchor="middle" fill="#0B3D91" font-size="12" font-weight="700">100% (76.0% GM)</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="synthesis-strip">
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Day 1-30 Action</div>
+            <p class="synthesis-cell-text">Sign AWS Savings Plan; lock top-5 CS templates by Jan 20.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Stage-Gate Discipline</div>
+            <p class="synthesis-cell-text">Diamond gates require CSAT &gt;= 4.6 before scaling templates past Q2.</p>
+          </div>
+          <div class="synthesis-cell">
+            <div class="synthesis-cell-title">Governance Cadence</div>
+            <p class="synthesis-cell-text">Monthly CFO operating review tracks variance against $4.6M bridge.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="slide-source">
+        <span>Source: PMO execution plan agreed with VP Infra, VP CS, and CRO (Dec 2025). Run-rate reflects annualized exit savings.</span>
+        <span>Exhibit 3 of 3</span>
+      </footer>
+    </section>
+
+  </main>
+</body>
+</html>

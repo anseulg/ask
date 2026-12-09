@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, initial-scale=1.0" />
+  <title>Pulse 2.0 - Keynote Presentation</title>
+  <style>
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy-4Regular"), local("Paperlogy Regular");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy-5Medium"), local("Paperlogy Medium");
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy-6SemiBold"), local("Paperlogy SemiBold");
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy-7Bold"), local("Paperlogy Bold");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: local("Paperlogy-8ExtraBold"), local("Paperlogy ExtraBold");
+      font-weight: 800;
+      font-style: normal;
+    }
+
+    :root {
+      --canvas: #F5F6F8;
+      --surface: #FFFFFF;
+      --obsidian: #0B0C10;
+      --obsidian-card: #12141B;
+      --accent: #0071E3;
+      --accent-bright: #2997FF;
+      --ink: #141518;
+      --ink-muted: #525866;
+      --ink-subtle: #6B7280;
+      --hairline: rgba(20, 21, 24, 0.08);
+      --hairline-dark: rgba(255, 255, 255, 0.10);
+      --shadow-soft: 0 14px 36px rgba(20, 21, 24, 0.06), 0 2px 6px rgba(20, 21, 24, 0.04);
+      --shadow-obsidian: 0 20px 48px rgba(11, 12, 16, 0.24);
+      --radius-tile: 24px;
+      --font-sans: "Paperlogy", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: #1C1E26;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      padding: 32px 0;
+    }
+
+    .slide {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      background: var(--canvas);
+      padding: 50px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .slide--obsidian {
+      background-color: var(--obsidian);
+      color: #FFFFFF;
+    }
+
+    .slide--spotlight-center {
+      background-image:
+        radial-gradient(ellipse 68% 54% at 50% 42%, rgba(41, 151, 255, 0.22) 0%, rgba(0, 113, 227, 0.06) 44%, rgba(11, 12, 16, 0) 76%),
+        radial-gradient(ellipse 40% 30% at 50% 0%, rgba(255, 255, 255, 0.05) 0%, rgba(11, 12, 16, 0) 70%);
+    }
+
+    .slide--spotlight-left {
+      background-image:
+        radial-gradient(ellipse 56% 52% at 22% 38%, rgba(41, 151, 255, 0.24) 0%, rgba(0, 113, 227, 0.06) 46%, rgba(11, 12, 16, 0) 76%),
+        radial-gradient(ellipse 44% 38% at 86% 84%, rgba(41, 151, 255, 0.09) 0%, rgba(11, 12, 16, 0) 72%);
+    }
+
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-subtle);
+    }
+
+    .slide--obsidian .slide-meta {
+      color: rgba(255, 255, 255, 0.50);
+    }
+
+    /* Slide 1: Obsidian Stage Title Reveal */
+    .hero-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 22px;
+    }
+
+    .hero-emblem {
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-size: 98px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.0;
+      color: #FFFFFF;
+    }
+
+    .hero-subtitle {
+      font-size: 26px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.68);
+      max-width: 840px;
+      line-height: 1.4;
+      text-wrap: balance;
+    }
+
+    /* Slide 2: Light Editorial Villain / Problem Tension */
+    .split-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 4.5fr 7.5fr;
+      gap: 36px;
+      align-items: center;
+      margin: 16px 0;
+    }
+
+    .tension-heading {
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .tension-copy {
+      font-size: 21px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .tension-stage {
+      background-color: var(--obsidian);
+      background-image: radial-gradient(ellipse 70% 60% at 88% 90%, rgba(41, 151, 255, 0.16) 0%, rgba(11, 12, 16, 0) 70%);
+      color: #FFFFFF;
+      border-radius: var(--radius-tile);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 30px 34px 26px;
+      box-shadow: var(--shadow-obsidian);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .tension-stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 18px;
+    }
+
+    .tension-stat {
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+    }
+
+    .tension-stat-caption {
+      font-size: 15px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    /* Slide 3: Obsidian Colossal Metric Reveal */
+    .giant-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .giant-header {
+      display: flex;
+      align-items: flex-end;
+      gap: 44px;
+    }
+
+    .giant-number {
+      font-size: 174px;
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.055em;
+      color: var(--accent-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .giant-anchor {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      max-width: 660px;
+      line-height: 1.22;
+      padding-bottom: 10px;
+    }
+
+    .contrast-panel {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--radius-tile);
+      padding: 28px 34px 22px;
+    }
+
+    /* Slide 4: Light Editorial Bento Architecture Showcase */
+    .slide-heading {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .bento-arch {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 1fr 1fr;
+      gap: 20px;
+      margin: 18px 0 14px;
+      min-height: 0;
+    }
+
+    .tile {
+      background: var(--surface);
+      border-radius: var(--radius-tile);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .tile--centerpiece {
+      grid-column: span 8;
+      grid-row: span 2;
+      padding: 24px 28px 20px;
+      border: 1px solid var(--hairline);
+    }
+
+    .centerpiece-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .centerpiece-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .centerpiece-note {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-subtle);
+    }
+
+    .centerpiece-svg-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .tile--obsidian {
+      grid-column: span 4;
+      background-color: var(--obsidian);
+      background-image: radial-gradient(ellipse 80% 70% at 90% 90%, rgba(41, 151, 255, 0.22) 0%, rgba(11, 12, 16, 0) 70%);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-obsidian);
+    }
+
+    .tile--accent {
+      grid-column: span 4;
+      background: linear-gradient(145deg, #0077ED 0%, #0066CC 100%);
+      color: #FFFFFF;
+      box-shadow: 0 16px 36px rgba(0, 113, 227, 0.26);
+    }
+
+    .tile-figure {
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+    }
+
+    .tile-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .tile-caption {
+      font-size: 14px;
+      line-height: 1.38;
+      margin-top: 4px;
+    }
+
+    .tile--obsidian .tile-caption {
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .tile--accent .tile-caption {
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    /* Slide 5: Obsidian Closing Takeaway */
+    .closing-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 24px;
+    }
+
+    .closing-headline {
+      font-size: 82px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.04;
+      color: #FFFFFF;
+      max-width: 940px;
+    }
+
+    .closing-cta {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--accent-bright);
+    }
+
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: none;
+      }
+      .deck {
+        gap: 0;
+        padding: 0;
+      }
+      .slide {
+        box-shadow: none;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+
+    <!-- Slide 1: Dark Obsidian Stage - Title Reveal -->
+    <section class="slide slide--obsidian slide--spotlight-center" data-archetype="title-reveal">
+      <div class="slide-meta">
+        <span>PULSE KEYNOTE</span>
+        <span>01 / 05</span>
+      </div>
+      <div class="hero-center">
+        <div class="hero-emblem" aria-hidden="true">
+          <svg viewBox="0 0 280 112" width="280" height="112" fill="none">
+            <defs>
+              <linearGradient id="pulseBeam" x1="20" y1="56" x2="260" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2997FF" stop-opacity="0.08" />
+                <stop offset="30%" stop-color="#2997FF" stop-opacity="0.85" />
+                <stop offset="52%" stop-color="#FFFFFF" stop-opacity="1" />
+                <stop offset="72%" stop-color="#2997FF" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#2997FF" stop-opacity="0.08" />
+              </linearGradient>
+              <linearGradient id="ringStroke" x1="140" y1="8" x2="140" y2="104" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#2997FF" stop-opacity="0.08" />
+              </linearGradient>
+            </defs>
+            <circle cx="140" cy="56" r="46" stroke="url(#ringStroke)" stroke-width="1.2" />
+            <circle cx="140" cy="56" r="34" fill="rgba(41, 151, 255, 0.08)" stroke="rgba(41, 151, 255, 0.28)" stroke-width="1" />
+            <line x1="12" y1="56" x2="268" y2="56" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+            <path d="M24 56 H98 L116 56 L128 24 L144 88 L158 42 L168 56 H256" stroke="url(#pulseBeam)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="140" cy="56" r="3.5" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <h1 class="hero-title">Pulse 2.0</h1>
+        <p class="hero-subtitle">One instant workspace for every decision your team ships.</p>
+      </div>
+      <div class="slide-meta">
+        <span>Autumn Release</span>
+        <span>pulse.example</span>
+      </div>
+    </section>
+
+    <!-- Slide 2: Light Editorial Canvas - Villain / Problem Tension -->
+    <section class="slide" data-archetype="villain-tension">
+      <div class="slide-meta">
+        <span>THE PROBLEM</span>
+        <span>02 / 05</span>
+      </div>
+      <div class="split-layout">
+        <div>
+          <h2 class="tension-heading">Waiting stole the workday.</h2>
+          <p class="tension-copy">Six disconnected handoffs and stale reloads fracture deep focus before real work begins.</p>
+        </div>
+        <div class="tension-stage">
+          <div class="tension-stage-top">
+            <span class="tension-stat">4.8s</span>
+            <span class="tension-stat-caption">Median cold reload across legacy suites</span>
+          </div>
+          <svg viewBox="0 0 620 264" width="100%" height="264" role="img" aria-label="Six fragmented legacy handoffs taking 4.8 seconds versus Pulse 2.0 direct engine taking 0.3 seconds">
+            <defs>
+              <linearGradient id="directBeam" x1="20" y1="210" x2="540" y2="210" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0071E3" />
+                <stop offset="100%" stop-color="#60A5FA" />
+              </linearGradient>
+            </defs>
+
+            <!-- Upper lane: Legacy 6 Handoffs -->
+            <text x="0" y="20" fill="rgba(255,255,255,0.52)" font-size="12" font-weight="700" letter-spacing="1.2">LEGACY PIPELINE: 6 FRAGMENTED HANDOFFS</text>
+
+            <path d="M52 72 C92 38, 114 106, 152 72 C192 38, 214 106, 252 72 C292 38, 314 106, 352 72 C392 38, 414 106, 452 72 C492 38, 514 106, 552 72"
+                  fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="5 5" />
+
+            <!-- 6 Legacy Node Pills -->
+            <g font-size="11.5" font-weight="600" text-anchor="middle">
+              <rect x="14" y="56" width="76" height="32" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)" />
+              <text x="52" y="76" fill="rgba(255,255,255,0.82)">Auth</text>
+
+              <rect x="114" y="56" width="76" height="32" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)" />
+              <text x="152" y="76" fill="rgba(255,255,255,0.72)">Proxy</text>
+
+              <rect x="214" y="56" width="76" height="32" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)" />
+              <text x="252" y="76" fill="rgba(255,255,255,0.72)">Sync</text>
+
+              <rect x="314" y="56" width="76" height="32" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)" />
+              <text x="352" y="76" fill="rgba(255,255,255,0.72)">Cache</text>
+
+              <rect x="414" y="56" width="76" height="32" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)" />
+              <text x="452" y="76" fill="rgba(255,255,255,0.72)">Lock</text>
+
+              <rect x="514" y="56" width="92" height="32" rx="10" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.28)" />
+              <text x="560" y="76" fill="#FFFFFF">Hydrate</text>
+            </g>
+
+            <!-- Latency ticks under legacy path -->
+            <g fill="rgba(255,255,255,0.44)" font-size="11" font-weight="600" text-anchor="middle">
+              <text x="102" y="114">+0.7s</text>
+              <text x="202" y="114">+1.1s</text>
+              <text x="302" y="114">+1.3s</text>
+              <text x="402" y="114">+0.9s</text>
+              <text x="502" y="114">+0.8s</text>
+            </g>
+
+            <line x1="0" y1="142" x2="620" y2="142" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+            <!-- Lower lane: Pulse 2.0 Direct Engine -->
+            <text x="0" y="172" fill="#2997FF" font-size="12" font-weight="700" letter-spacing="1.2">PULSE 2.0: SINGLE DIRECT ENGINE</text>
+
+            <line x1="142" y1="214" x2="242" y2="214" stroke="url(#directBeam)" stroke-width="4" stroke-linecap="round" />
+            <line x1="378" y1="214" x2="476" y2="214" stroke="url(#directBeam)" stroke-width="4" stroke-linecap="round" />
+
+            <rect x="14" y="194" width="128" height="40" rx="12" fill="rgba(41,151,255,0.14)" stroke="rgba(41,151,255,0.52)" />
+            <text x="78" y="218" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">Local Input</text>
+
+            <rect x="242" y="194" width="136" height="40" rx="12" fill="#0071E3" />
+            <text x="310" y="218" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">Delta Core</text>
+
+            <rect x="476" y="194" width="130" height="40" rx="12" fill="#FFFFFF" />
+            <text x="541" y="218" fill="#0B0C10" font-size="13" font-weight="800" text-anchor="middle">0.3s Frame</text>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-meta">
+        <span>Workflow Audit, 1,000 Enterprise Teams</span>
+        <span>02</span>
+      </div>
+    </section>
+
+    <!-- Slide 3: Dark Obsidian Stage - Colossal Metric Reveal -->
+    <section class="slide slide--obsidian slide--spotlight-left" data-archetype="giant-number">
+      <div class="slide-meta">
+        <span>BREAKTHROUGH SPEED</span>
+        <span>03 / 05</span>
+      </div>
+      <div class="giant-stage">
+        <div class="giant-header">
+          <div class="giant-number">16x</div>
+          <h2 class="giant-anchor">Open a 200-page workspace before you finish blinking.</h2>
+        </div>
+        <div class="contrast-panel">
+          <svg viewBox="0 0 1080 184" width="100%" height="184" role="img" aria-label="Proportional load time bar chart comparing 4.8 seconds legacy suite against 0.3 seconds Pulse 2.0, inside a 0.35 second human blink">
+            <defs>
+              <linearGradient id="pulseBar" x1="210" y1="0" x2="258" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2997FF" />
+                <stop offset="100%" stop-color="#7DD3FC" />
+              </linearGradient>
+            </defs>
+
+            <!-- Time scale vertical gridlines (0s = 210, 5s = 1010 -> 160px per second) -->
+            <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+              <line x1="210" y1="26" x2="210" y2="152" />
+              <line x1="370" y1="26" x2="370" y2="152" />
+              <line x1="530" y1="26" x2="530" y2="152" />
+              <line x1="690" y1="26" x2="690" y2="152" />
+              <line x1="850" y1="26" x2="850" y2="152" />
+              <line x1="1010" y1="26" x2="1010" y2="152" />
+            </g>
+
+            <!-- Time scale labels -->
+            <g fill="rgba(255,255,255,0.42)" font-size="12" font-weight="600" text-anchor="middle">
+              <text x="210" y="174">0.0s</text>
+              <text x="370" y="174">1.0s</text>
+              <text x="530" y="174">2.0s</text>
+              <text x="690" y="174">3.0s</text>
+              <text x="850" y="174">4.0s</text>
+              <text x="1010" y="174">5.0s</text>
+            </g>
+
+            <!-- Human blink threshold line at 0.35s (x = 266) -->
+            <line x1="266" y1="16" x2="266" y2="156" stroke="rgba(96, 165, 250, 0.55)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <text x="274" y="18" fill="#93C5FD" font-size="12" font-weight="600">Human blink (0.35s)</text>
+
+            <!-- Row 1: Legacy Cloud Suite (4.8s -> 768px width) -->
+            <text x="0" y="64" fill="rgba(255,255,255,0.64)" font-size="16" font-weight="600">Legacy Cloud Suite</text>
+            <rect x="210" y="42" width="768" height="32" rx="10" fill="rgba(255,255,255,0.14)" />
+            <line x1="430" y1="42" x2="430" y2="74" stroke="rgba(11,12,16,0.55)" stroke-width="2" />
+            <line x1="700" y1="42" x2="700" y2="74" stroke="rgba(11,12,16,0.55)" stroke-width="2" />
+            <text x="320" y="63" fill="rgba(255,255,255,0.48)" font-size="12" font-weight="600" text-anchor="middle">Cold boot</text>
+            <text x="565" y="63" fill="rgba(255,255,255,0.48)" font-size="12" font-weight="600" text-anchor="middle">Network sync</text>
+            <text x="839" y="63" fill="rgba(255,255,255,0.48)" font-size="12" font-weight="600" text-anchor="middle">DOM hydrate</text>
+            <text x="994" y="64" fill="rgba(255,255,255,0.72)" font-size="18" font-weight="700">4.8s</text>
+
+            <!-- Row 2: Pulse 2.0 Engine (0.3s -> 48px width) -->
+            <text x="0" y="124" fill="#FFFFFF" font-size="16" font-weight="700">Pulse 2.0 Engine</text>
+            <rect x="210" y="102" width="48" height="32" rx="10" fill="url(#pulseBar)" />
+            <text x="282" y="125" fill="#2997FF" font-size="22" font-weight="800">0.3s</text>
+            <text x="342" y="124" fill="rgba(255,255,255,0.62)" font-size="14" font-weight="600">-93.8% wait time</text>
+          </svg>
+        </div>
+      </div>
+      <div class="slide-meta">
+        <span>Median cold-start load across 1,000 production workspaces</span>
+        <span>03</span>
+      </div>
+    </section>
+
+    <!-- Slide 4: Light Editorial Canvas - Bento Architecture Showcase -->
+    <section class="slide" data-archetype="bento-architecture">
+      <div>
+        <div class="slide-meta">
+          <span>PLATFORM ARCHITECTURE</span>
+          <span>04 / 05</span>
+        </div>
+        <h2 class="slide-heading">Built for teams that ship daily.</h2>
+      </div>
+      <div class="bento-arch">
+
+        <!-- 65%+ Bespoke SVG Architecture Centerpiece -->
+        <div class="tile tile--centerpiece">
+          <div class="centerpiece-top">
+            <span class="centerpiece-title">Local-First Delta Boundary</span>
+            <span class="centerpiece-note">Zero round-trip on every keystroke</span>
+          </div>
+          <div class="centerpiece-svg-wrap">
+            <svg viewBox="0 0 700 344" width="100%" height="100%" role="img" aria-label="Local-first data boundary architecture connecting on-device CRDT engine through E2E AES-256 sync gate to 40 global edge regions">
+              <defs>
+                <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#0071E3" />
+                </marker>
+                <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#525866" />
+                </marker>
+              </defs>
+
+              <!-- Zone 1 & Zone 2 Background Frames (drawn first so arrows render cleanly on top) -->
+              <rect x="8" y="10" width="246" height="266" rx="18" fill="#F8FAFC" stroke="rgba(20, 21, 24, 0.14)" stroke-width="1.5" stroke-dasharray="6 5" />
+              <text x="26" y="34" fill="#525866" font-size="11" font-weight="700" letter-spacing="1">LOCAL DEVICE BOUNDARY</text>
+
+              <rect x="446" y="10" width="246" height="266" rx="18" fill="#F5F7FA" stroke="rgba(20, 21, 24, 0.10)" stroke-width="1.2" />
+              <text x="464" y="34" fill="#525866" font-size="11" font-weight="700" letter-spacing="1">40 GLOBAL EDGE REGIONS</text>
+
+              <!-- Node 1: Live Canvas -->
+              <rect x="26" y="50" width="210" height="48" rx="12" fill="#FFFFFF" stroke="rgba(20, 21, 24, 0.10)" />
+              <circle cx="46" cy="74" r="5" fill="#0071E3" />
+              <text x="60" y="72" fill="#141518" font-size="13.5" font-weight="700">Live Canvas Input</text>
+              <text x="60" y="88" fill="#6B7280" font-size="11">Optimistic UI, 120fps</text>
+
+              <!-- Vertical connector 1 -> 2 -->
+              <line x1="131" y1="98" x2="131" y2="122" stroke="#525866" stroke-width="1.8" marker-end="url(#arrowDark)" />
+
+              <!-- Node 2: CRDT Core (Obsidian highlight) -->
+              <rect x="26" y="126" width="210" height="52" rx="12" fill="#0B0C10" />
+              <text x="42" y="149" fill="#FFFFFF" font-size="13.5" font-weight="700">CRDT Delta Engine</text>
+              <text x="42" y="166" fill="#2997FF" font-size="11" font-weight="600">&lt; 4ms local state commit</text>
+
+              <!-- Vertical connector 2 -> 3 -->
+              <line x1="131" y1="178" x2="131" y2="202" stroke="#525866" stroke-width="1.8" marker-end="url(#arrowDark)" />
+
+              <!-- Node 3: Local Encrypted Store -->
+              <rect x="26" y="206" width="210" height="48" rx="12" fill="#FFFFFF" stroke="rgba(20, 21, 24, 0.10)" />
+              <text x="42" y="228" fill="#141518" font-size="13.5" font-weight="700">Encrypted SQLite</text>
+              <text x="42" y="244" fill="#6B7280" font-size="11">Full offline workspace</text>
+
+              <!-- Center Zone: E2E Encrypted Sync Gate -->
+              <line x1="350" y1="22" x2="350" y2="268" stroke="rgba(0, 113, 227, 0.24)" stroke-width="2" stroke-dasharray="4 4" />
+
+              <!-- Bidirectional delta pipeline arrows -->
+              <line x1="236" y1="142" x2="460" y2="142" stroke="#0071E3" stroke-width="2.6" marker-end="url(#arrowBlue)" />
+              <line x1="464" y1="164" x2="240" y2="164" stroke="#525866" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowDark)" />
+
+              <!-- Encryption Shield Gate -->
+              <rect x="292" y="114" width="116" height="76" rx="16" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.8" />
+              <rect x="339" y="132" width="22" height="15" rx="4" fill="#0071E3" />
+              <path d="M344 132 V127 A6 6 0 0 1 356 127 V132" fill="none" stroke="#0071E3" stroke-width="2" />
+              <text x="350" y="164" fill="#141518" font-size="12" font-weight="800" text-anchor="middle">E2E AES-256</text>
+              <text x="350" y="179" fill="#525866" font-size="10.5" font-weight="600" text-anchor="middle">2 KB delta sync</text>
+
+              <!-- Async label above bridge -->
+              <text x="350" y="96" fill="#0071E3" font-size="11" font-weight="700" text-anchor="middle">ASYNC BACKGROUND</text>
+              <text x="350" y="212" fill="#6B7280" font-size="11" font-weight="600" text-anchor="middle">Auto-merge on reconnect</text>
+
+              <!-- Edge Relay Mesh Nodes -->
+              <line x1="500" y1="84" x2="570" y2="138" stroke="rgba(0,113,227,0.34)" stroke-width="1.8" />
+              <line x1="636" y1="84" x2="570" y2="138" stroke="rgba(0,113,227,0.34)" stroke-width="1.8" />
+              <line x1="500" y1="84" x2="636" y2="84" stroke="rgba(20,21,24,0.14)" stroke-width="1.5" stroke-dasharray="3 3" />
+
+              <rect x="464" y="56" width="84" height="36" rx="10" fill="#FFFFFF" stroke="rgba(20,21,24,0.10)" />
+              <text x="506" y="78" fill="#141518" font-size="12" font-weight="700" text-anchor="middle">US-West</text>
+
+              <rect x="590" y="56" width="84" height="36" rx="10" fill="#FFFFFF" stroke="rgba(20,21,24,0.10)" />
+              <text x="632" y="78" fill="#141518" font-size="12" font-weight="700" text-anchor="middle">EU-Central</text>
+
+              <!-- Convergence Hub -->
+              <rect x="464" y="124" width="210" height="52" rx="12" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.5" />
+              <circle cx="484" cy="150" r="5" fill="#0071E3" />
+              <text x="498" y="147" fill="#141518" font-size="13.5" font-weight="700">Conflict-Free Relay</text>
+              <text x="498" y="164" fill="#525866" font-size="11">Sub-30ms global fanout</text>
+
+              <line x1="569" y1="176" x2="569" y2="202" stroke="#525866" stroke-width="1.8" marker-end="url(#arrowDark)" />
+
+              <!-- Audit Ledger -->
+              <rect x="464" y="206" width="210" height="48" rx="12" fill="#FFFFFF" stroke="rgba(20,21,24,0.10)" />
+              <text x="480" y="228" fill="#141518" font-size="13.5" font-weight="700">SOC 2 Audit Ledger</text>
+              <text x="480" y="244" fill="#6B7280" font-size="11">Immutable SSO &amp; webhooks</text>
+
+              <!-- Bottom Architectural Guarantee Strip -->
+              <rect x="8" y="294" width="684" height="40" rx="12" fill="#F5F6F8" />
+              <text x="122" y="319" fill="#141518" font-size="12.5" font-weight="700" text-anchor="middle">0ms UI Blocking</text>
+              <line x1="236" y1="305" x2="236" y2="323" stroke="rgba(20,21,24,0.14)" stroke-width="1.2" />
+              <text x="350" y="319" fill="#141518" font-size="12.5" font-weight="700" text-anchor="middle">Offline-First CRDT</text>
+              <line x1="464" y1="305" x2="464" y2="323" stroke="rgba(20,21,24,0.14)" stroke-width="1.2" />
+              <text x="578" y="319" fill="#141518" font-size="12.5" font-weight="700" text-anchor="middle">SOC 2 Type II Audited</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Dark Obsidian Anchor Stat Tile -->
+        <div class="tile tile--obsidian">
+          <div>
+            <div class="tile-figure">99.99%</div>
+            <div class="tile-title">Zero-conflict live sync</div>
+            <p class="tile-caption">Deterministic CRDT merges across sessions.</p>
+          </div>
+          <svg viewBox="0 0 320 40" width="100%" height="40" aria-hidden="true">
+            <path d="M4 28 Q58 28 84 14 T164 22 T244 10 T316 18" fill="none" stroke="#2997FF" stroke-width="3" stroke-linecap="round" />
+            <circle cx="244" cy="10" r="4.5" fill="#FFFFFF" />
+            <circle cx="316" cy="18" r="4.5" fill="#2997FF" />
+          </svg>
+        </div>
+
+        <!-- Restrained Signature Accent Proof Tile -->
+        <div class="tile tile--accent">
+          <div>
+            <div class="tile-figure">28ms</div>
+            <div class="tile-title">Global edge p95</div>
+            <p class="tile-caption">40 regions with native GitHub, Linear, and Slack hooks.</p>
+          </div>
+          <svg viewBox="0 0 320 40" width="100%" height="40" aria-hidden="true">
+            <path d="M12 34 Q160 -6 308 34" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="4 4" />
+            <circle cx="12" cy="34" r="4" fill="#FFFFFF" />
+            <circle cx="160" cy="14" r="5" fill="#FFFFFF" />
+            <circle cx="308" cy="34" r="4" fill="#FFFFFF" />
+          </svg>
+        </div>
+
+      </div>
+      <div class="slide-meta">
+        <span>End-to-end encrypted local-first architecture</span>
+        <span>04</span>
+      </div>
+    </section>
+
+    <!-- Slide 5: Dark Obsidian Stage - Closing Takeaway -->
+    <section class="slide slide--obsidian slide--spotlight-center" data-archetype="closing-takeaway">
+      <div class="slide-meta">
+        <span>ONE MORE THING</span>
+        <span>05 / 05</span>
+      </div>
+      <div class="closing-stage">
+        <svg viewBox="0 0 220 12" width="220" height="12" aria-hidden="true">
+          <defs>
+            <linearGradient id="closingLine" x1="0" y1="6" x2="220" y2="6" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2997FF" stop-opacity="0" />
+              <stop offset="50%" stop-color="#2997FF" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#2997FF" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="5" width="220" height="2" rx="1" fill="url(#closingLine)" />
+        </svg>
+        <h2 class="closing-headline">Less waiting.<br />More building.</h2>
+        <p class="closing-cta">Pulse 2.0 ships today for every team.</p>
+      </div>
+      <div class="slide-meta">
+        <span>Free migration from legacy workspaces</span>
+        <span>pulse.example</span>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

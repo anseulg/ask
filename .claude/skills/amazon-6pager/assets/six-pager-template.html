@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Harbor: Self-Serve Automated Customs Pre-Clearance (6-Pager &amp; PR/FAQ)</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --canvas: #f3f3f1;
+      --ink: #111111;
+      --ink-body: #1c1c1e;
+      --muted: #555555;
+      --subtle: #6b7280;
+      --rule: #d4d4d8;
+      --rule-strong: #18181b;
+      --ask-bg: #f8f8f7;
+      --surface: #f8f8f7;
+      --serif: "Iowan Old Style", "Charter", "Source Serif 4", Georgia, "Times New Roman", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--canvas);
+      color: var(--ink-body);
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.65;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .document {
+      max-width: 820px;
+      margin: 36px auto;
+      padding: 60px 68px;
+      background-color: var(--bg);
+      border: 1px solid var(--rule);
+    }
+
+    /* Executive Reading Masthead */
+    .doc-header {
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .doc-type {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      margin: 0 0 10px 0;
+    }
+
+    h1 {
+      font-family: var(--sans);
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--ink);
+      margin: 0 0 18px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px 20px;
+      font-family: var(--sans);
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink);
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .meta-grid span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-grid strong {
+      display: block;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Restrained Decision Ask Frame (uniform 1px border, zero thick border-left) */
+    .decision-ask {
+      background-color: var(--ask-bg);
+      border: 1px solid var(--rule);
+      padding: 16px 20px;
+      margin: 0 0 20px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .decision-ask-label {
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      margin: 0 0 6px 0;
+    }
+
+    .decision-ask p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+
+    /* 4-Column Baseline -> Target Headline Metrics Strip */
+    .headline-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+      margin: 0 0 32px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .metric-cell {
+      padding: 13px 12px;
+    }
+
+    .metric-cell:first-child {
+      padding-left: 0;
+    }
+
+    .metric-cell:last-child {
+      padding-right: 0;
+    }
+
+    .metric-cell + .metric-cell {
+      border-left: 1px solid var(--rule);
+    }
+
+    .metric-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 5px 0;
+      line-height: 1.3;
+    }
+
+    .metric-value {
+      font-family: var(--sans);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin: 0 0 4px 0;
+    }
+
+    .metric-note {
+      font-family: var(--sans);
+      font-size: 11px;
+      color: var(--subtle);
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    /* Narrative Monograph Typography */
+    h2 {
+      font-family: var(--sans);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      margin: 34px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    #sec-1 h2 {
+      margin-top: 0;
+    }
+
+    h3 {
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 22px 0 8px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 13px 0;
+      text-align: left;
+    }
+
+    .pr-box {
+      border: 1px solid var(--rule);
+      background-color: var(--surface);
+      padding: 22px 26px;
+      margin: 16px 0 22px 0;
+    }
+
+    .pr-headline {
+      font-family: var(--sans);
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      margin: 0 0 7px 0;
+    }
+
+    .pr-subhead {
+      font-family: var(--serif);
+      font-size: 14px;
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0 0 16px 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0 22px 0;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      line-height: 1.48;
+      font-variant-numeric: tabular-nums;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    caption {
+      caption-side: top;
+      text-align: left;
+      font-weight: 600;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    thead th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--ink);
+      background-color: var(--surface);
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 8px 10px;
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+      color: var(--ink-body);
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .tenet-block {
+      margin: 0 0 13px 0;
+    }
+
+    .tenet-title {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .faq-q {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      margin: 20px 0 6px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .appendix-section {
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule-strong);
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .footnote {
+      font-family: var(--sans);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .document {
+        margin: 0;
+        padding: 32px 22px;
+        border: none;
+      }
+
+      .meta-grid,
+      .headline-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metric-cell {
+        padding: 12px 10px;
+      }
+
+      .metric-cell:nth-child(odd) {
+        padding-left: 0;
+        border-left: none;
+      }
+
+      .metric-cell:nth-child(n+3) {
+        border-top: 1px solid var(--rule);
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 19mm 18mm;
+    }
+
+    @media print {
+      html, body {
+        background-color: #ffffff;
+        font-size: 10.5pt;
+        line-height: 1.58;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .document {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: none;
+      }
+
+      h1 {
+        font-size: 18.5pt;
+      }
+
+      h2 {
+        font-size: 12pt;
+        margin-top: 24px;
+      }
+
+      .decision-ask {
+        background-color: #f8f8f7;
+        padding: 12px 16px;
+      }
+
+      .decision-ask p {
+        font-size: 10pt;
+      }
+
+      .headline-metrics {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-bottom: 22px;
+      }
+
+      .metric-value {
+        font-size: 10.5pt;
+      }
+
+      table {
+        font-size: 8.75pt;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="document">
+    <header class="doc-header">
+      <div class="doc-type">Working Backwards 6-Pager &amp; PR/FAQ Decision Memo</div>
+      <h1>Project Harbor: Self-Serve Automated Customs Pre-Clearance for Cross-Border Merchants</h1>
+      <div class="meta-grid">
+        <div><span>Author</span><strong>Elena Cho (Cross-Border PM)</strong></div>
+        <div><span>Review Date</span><strong>June 15, 2026</strong></div>
+        <div><span>Decision Owners</span><strong>VP Commerce, Finance Dir.</strong></div>
+        <div><span>Status</span><strong>Final Review (Q3 Plan)</strong></div>
+      </div>
+    </header>
+
+    <section class="decision-ask" aria-label="Decision Ask">
+      <div class="decision-ask-label">Decision Ask</div>
+      <p>
+        We request approval by June 22, 2026 to fund Project Harbor with six engineers, one licensed customs compliance lead, and $185,000 in external EDI certification fees for an October 12, 2026 launch across US, EU, and UK parcel lanes. Elena Cho (Cross-Border PM) holds single-threaded ownership for scaling cleared volume to 120,000 monthly parcels at >= 80.0% blended gross margin by March 31, 2027.
+      </p>
+    </section>
+
+    <section class="headline-metrics" aria-label="Headline Baseline to Target Metrics">
+      <div class="metric-cell">
+        <div class="metric-label">Cleared Parcels / Mo</div>
+        <div class="metric-value">16K &rarr; 120K</div>
+        <div class="metric-note">May 2026 beta to Q1 2027</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-label">Border Hold Rate</div>
+        <div class="metric-value">19.3% &rarr; &lt; 3.5%</div>
+        <div class="metric-note">Cleared parcel defect ceiling</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-label">HS Classification (p95)</div>
+        <div class="metric-value">48h &rarr; 90s</div>
+        <div class="metric-note">Catalog sync to EDI filing</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-label">Merchant Cost / Parcel</div>
+        <div class="metric-value">$22-35 &rarr; $1.50</div>
+        <div class="metric-note">Broker invoice vs flat fee</div>
+      </div>
+    </section>
+
+    <section id="sec-1">
+      <h2>1. Introduction and Context</h2>
+      <p>
+        Project Harbor launches a self-serve customs pre-clearance workflow for merchants shipping between 100 and 5,000 cross-border parcels per month into the United States, European Union, and United Kingdom at $1.50 per cleared shipment. Funding the July 6 through October 12, 2026 build cycle requires three backend engineers, two catalog classification engineers, one checkout engineer, one licensed customs compliance lead, and $185,000 in external customs EDI certification fees.
+      </p>
+      <p>
+        Over the trailing twelve months ending May 31, 2026, cross-border gross merchandise volume across our 2,480 mid-market merchants stalled at 6.2% annual growth compared to 21.4% domestic growth. Exit interviews with 142 merchants who disabled international checkout between November 2025 and April 2026 identified customs friction as the primary cause in 71% of cases (101 of 142). Merchants reported paying traditional freight brokers $22 to $35 per commercial invoice while enduring a 19.3% border hold rate when operations staff entered 10-digit Harmonized System (HS) tariff codes by hand.
+      </p>
+      <p>
+        Solving pre-clearance unlocks stalled international merchant retention and creates a direct transaction revenue line projected at $2.16M in annualized run-rate revenue by Q2 2027. If we defer this investment until 2027, our top 400 international merchants will continue migrating cross-border fulfillment to third-party logistics aggregators, risking $4.8M in annual core checkout processing fees.
+      </p>
+    </section>
+
+    <section id="sec-2">
+      <h2>2. Goals and Success Metrics</h2>
+      <p>
+        We will measure Project Harbor on one primary output goal and four weekly controllable input metrics tracked through our operational dashboard. Every metric carries a named single-threaded owner, a verified May 2026 baseline from our 120-merchant private beta, and a fixed evaluation deadline of March 31, 2027.
+      </p>
+
+      <table>
+        <caption>Table 1. Project Harbor Success Metrics and Controllable Inputs (Evaluation Window: Launch to March 31, 2027)</caption>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Type</th>
+            <th class="num">May 2026 Baseline</th>
+            <th class="num">Q1 2027 Target</th>
+            <th>Single-Threaded Owner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cleared Shipments per Month (US/EU/UK)</td>
+            <td>Output</td>
+            <td class="num">16,000</td>
+            <td class="num">120,000</td>
+            <td>Elena Cho (PM)</td>
+          </tr>
+          <tr>
+            <td>Border Hold Rate (Cleared Parcels)</td>
+            <td>Input</td>
+            <td class="num">19.3%</td>
+            <td class="num">&lt; 3.5%</td>
+            <td>David Lin (Compliance)</td>
+          </tr>
+          <tr>
+            <td>Catalog Classification Turnaround (p95)</td>
+            <td>Input</td>
+            <td class="num">48.0 hours</td>
+            <td class="num">90 seconds</td>
+            <td>Priya Nair (ML Eng)</td>
+          </tr>
+          <tr>
+            <td>Blended Gross Margin per Shipment</td>
+            <td>Input</td>
+            <td class="num">87.0% (beta)</td>
+            <td class="num">&gt;= 80.0%</td>
+            <td>Marcus Reid (Finance)</td>
+          </tr>
+          <tr>
+            <td>Human Review SLA Compliance (&lt; 4 hours)</td>
+            <td>Input</td>
+            <td class="num">94.2%</td>
+            <td class="num">&gt;= 99.0%</td>
+            <td>David Lin (Compliance)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="sec-3">
+      <h2>3. Tenets</h2>
+      <p class="tenet-block">
+        <span class="tenet-title">1. Audit-Proof Accuracy Over Instant Submission.</span> When our automated HS classifier scores below 98.0% confidence or encounters regulated categories (cosmetics, lithium batteries, food supplements), we hold the SKU for a 4-hour licensed specialist review rather than filing an uncertain code that risks a 14-day customs seizure and merchant fines.
+      </p>
+      <p class="tenet-block">
+        <span class="tenet-title">2. Landed Duty Certainty at Checkout Over Post-Arrival Billing.</span> Every Harbor shipment calculates and collects exact import duties and value-added tax at checkout under Delivered Duty Paid terms. We refuse to ship Delivered Duty Unpaid parcels where buyers receive surprise courier invoices at their doorstep.
+      </p>
+      <p class="tenet-block">
+        <span class="tenet-title">3. Cache Certified SKUs, Never Re-Price Repeat Orders.</span> Compliance effort belongs at catalog ingestion rather than per parcel. Once a SKU's material composition and country of origin are verified, subsequent orders clear electronically for $0.14 in variable cost until a destination tariff schedule updates.
+      </p>
+      <p class="tenet-block">
+        <span class="tenet-title">4. Three Deep Corridors Over Twenty Shallow Ones.</span> We prefer 99.0% electronic pre-arrival acceptance across US, EU, and UK lanes over partial PDF export support across twenty countries. New destination countries open only after live EDI carrier integration passes 500 consecutive defect-free test filings.
+      </p>
+    </section>
+
+    <section id="sec-4">
+      <h2>4. Current State and Lessons Learned</h2>
+      <p>
+        Between February 1 and May 31, 2026, we ran a controlled beta with 120 merchants covering 48,000 parcels and 4,100 unique SKUs across apparel, home goods, and consumer accessories. Beta merchants reduced their border hold rate from 19.3% to 3.1%, cutting average door-to-door international delivery time from 11.4 days to 5.8 days. Repeat international purchase rate among buyers served by beta merchants rose from 14.2% to 21.8% within 60 days, confirming that predictable transit times directly improve buyer retention.
+      </p>
+      <p>
+        Our beta also exposed two operational misses that forced design changes before general availability. First, 28% of initial catalog imports failed automated validation because merchant product titles lacked fabric blends (for example, listing "Summer Knit Top" without cotton versus polyester ratios required by EU tariff chapter 61). Adding a two-field structured prompt during onboarding reduced incomplete SKU submissions from 28.0% to 4.6% by May 2026.
+      </p>
+      <p>
+        Second, three beta merchants selling vintage one-of-one apparel uploaded 1,420 unique SKUs for only 1,680 total orders. Because our beta absorbed all licensed specialist fees ($6.80 per reviewed SKU), those three merchants generated negative gross margin of -210% on Harbor fees. We corrected this unit-economics leak by introducing a SKU certification cap of 15 human-reviewed SKUs per 100 shipments, with $5.00 billed per additional manual SKU review.
+      </p>
+    </section>
+
+    <section id="sec-5">
+      <h2>5. Strategic Plan and Trade-Offs</h2>
+      <p>
+        Project Harbor connects directly to merchant Shopify and NetSuite catalogs through a single OAuth grant, extracts material composition and origin attributes, matches each SKU against official USITC, EU TARIC, and UK Global Tariff tables, and transmits electronic Advance Electronic Data (AED) packets to DHL Express, FedEx International, and UPS Worldwide via certified EDI gateways. At checkout, our duty engine quotes guaranteed landed cost within 120 milliseconds and remits collected taxes monthly through our licensed customs broker partner, ClearGate Logistics.
+      </p>
+      <p>
+        We explicitly evaluated and rejected two alternative paths. Option A proposed acquiring a white-label customs API vendor at $0.95 per parcel; we rejected it because vendor pricing leaves only a 36% gross margin at our $1.50 retail price and prevents us from controlling the 4-hour specialist escalation queue. Option B proposed building our own licensed brokerage entity in all three jurisdictions before launch; we rejected it because customs brokerage licensing requires 14 to 18 months of regulatory review across the US and EU, delaying launch into late 2027. Partnering with ClearGate on a fixed $0.08 per-parcel filing fee preserves an 87.0% beta gross margin while keeping regulatory license ownership clean.
+      </p>
+      <p>
+        To ship on October 12, 2026 with six engineers, we are cutting three requested features from the 2026 scope. We will not support freight container (B2B pallet) clearances, regulated cold-chain pharmaceuticals, or Asia-Pacific import corridors (Japan, Australia, South Korea) until Q2 2027. Together, those excluded segments represent 11.4% of our merchant base's cross-border volume, allowing the team to focus 100% of engineering capacity on the 88.6% small-parcel US, EU, and UK volume.
+      </p>
+    </section>
+
+    <section id="sec-6">
+      <h2>6. Working Backwards Press Release Summary and Hard Internal FAQs</h2>
+      <div class="pr-box">
+        <div class="pr-headline">Acme Launches Harbor Pre-Clear So Independent Exporters Stop Losing Two Weeks at Customs</div>
+        <div class="pr-subhead">Small and mid-sized brands can now certify tariff codes, collect exact landed duties at checkout, and file electronic customs paperwork in 90 seconds for $1.50 per shipment.</div>
+        <p>
+          <strong>SEATTLE, WA - October 12, 2026</strong> - Today Acme launched Harbor Pre-Clear, a self-serve customs filing workflow built for merchants shipping parcels to the United States, European Union, and United Kingdom. Harbor validates 10-digit HS tariff codes against live government schedules, guarantees landed duties at checkout, and files electronic pre-arrival manifests before parcels leave the warehouse.
+        </p>
+        <p>
+          Independent brands selling abroad lose an average of $14,200 per quarter to border holds, surprise broker fees, and refused deliveries. Until today, an operations manager without an in-house trade specialist either guessed tariff codes from dense PDF schedules or paid brokers $22 to $35 per invoice and waited two business days for approval. Harbor removes both delays by certifying each catalog SKU once and filing every subsequent order automatically in under 90 seconds, escalating regulated items below 98.0% confidence to a licensed customs specialist within four hours.
+        </p>
+        <p>
+          "Brands told us their buyers do not mind paying import tax when the total is honest at checkout," said Elena Cho, Director of Cross-Border Commerce at Acme. "What destroys customer trust is a $110 winter coat sitting silent in Frankfurt for eleven days while nobody knows which form is missing." Existing Acme merchants can activate Harbor Pre-Clear in two clicks inside Shipping Settings with no monthly subscription fee.
+        </p>
+      </div>
+
+      <div class="faq-q">Internal FAQ 1: Does Harbor cannibalize our existing Partner Broker referral revenue?</div>
+      <p>
+        Yes, by approximately $190,000 in annual referral commissions paid by third-party freight brokers during 2025. Controlled cannibalization is the right decision: those referrals converted only 18% of invited merchants due to $25 per-invoice broker fees, whereas Harbor projects $2.16M in direct annualized revenue by Q2 2027 (an 11.4x net revenue expansion) and protects $4.8M in core checkout processing fees from merchant churn.
+      </p>
+
+      <div class="faq-q">Internal FAQ 2: What happens if ClearGate Logistics slips EDI certification or terminates our contract?</div>
+      <p>
+        ClearGate sits on our critical path for EU ICS2 and UK CDS filings. This is a reversible two-way door only if we abstract the filing payload from day one. Our engineering plan isolates carrier and broker transmission behind a standard JSON-to-EDI adapter and pre-qualifies a secondary broker (NordicTrade Compliance) during Q4 2026 so we can reroute EU and UK traffic within 15 business days if ClearGate breaches its 99.5% uptime SLA.
+      </p>
+
+      <div class="faq-q">Internal FAQ 3: Assume it is October 2027 and volume is 30,000 parcels per month (25% of target). Why did it fail?</div>
+      <p>
+        The two most likely failure modes are merchant catalog fatigue and duty sticker shock at checkout. If merchants abandon onboarding because 20% of their SKUs lack material-composition fields, we will miss activation targets; our mitigation is shipping a supplier-invoice PDF extractor in September 2026 that pre-fills fabric and origin fields automatically. If displaying exact EU VAT and duties upfront lowers international cart conversion by more than 4.0 percentage points compared to unpaid shipping, merchants may disable Harbor; our beta A/B test showed conversion dipped 1.1 percentage points while refused-delivery refunds fell by 6.4 percentage points, yielding a +5.3 point net gain in completed paid orders.
+      </p>
+    </section>
+
+    <section id="sec-7">
+      <h2>7. Risks, Mitigations, and Final Ask</h2>
+      <p>
+        Three operational risks require active weekly monitoring through Q1 2027. First, sudden tariff schedule changes (such as Section 301 updates or EU de minimis rule revisions) could invalidate cached HS codes overnight; we mitigate this by subscribing to daily official government XML feeds that automatically re-flag affected SKUs within 6 hours of publication. Second, under-collected duties on misclassified goods create financial liability under our landed-cost guarantee; we cap our liability per parcel at $250 and reserve 2.5% of gross Harbor revenue ($0.0375 per parcel) in a dedicated duty-variance reserve account, which exceeded actual beta variance ($0.011 per parcel) by 3.4x. Third, peak holiday volume in November and December could double human review queues; we have contracted four on-demand licensed customs specialists with ClearGate on a 48-hour surge notice.
+      </p>
+      <p>
+        We ask leadership to approve the six-engineer allocation, one compliance lead backfill, and $185,000 EDI certification budget by June 22, 2026 so engineering kickoff begins July 6, 2026 for an October 12, 2026 general availability release.
+      </p>
+    </section>
+
+    <section id="appendix" class="appendix-section">
+      <h2>Appendix A. Unit Economics Sensitivity by Volume and SKU Churn</h2>
+      <p>
+        Table A1 models blended per-shipment gross margin across three adoption volumes and two SKU churn profiles. Base case assumes 9.4% of newly ingested SKUs trigger licensed human review ($6.80 per SKU) amortized across 11.7 average shipments per SKU over 90 days, matching our 120-merchant beta cohort.
+      </p>
+
+      <table>
+        <caption>Table A1. Harbor Pre-Clear Monthly Unit Economics Sensitivity ($1.50 Revenue per Shipment)</caption>
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th class="num">Monthly Parcels</th>
+            <th class="num">Infra &amp; EDI Cost</th>
+            <th class="num">Duty Reserve</th>
+            <th class="num">Amortized Human Review</th>
+            <th class="num">Gross Margin ($)</th>
+            <th class="num">Gross Margin (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Downside (50% Vol, Base Churn)</td>
+            <td class="num">60,000</td>
+            <td class="num">$0.16</td>
+            <td class="num">$0.04</td>
+            <td class="num">$0.06</td>
+            <td class="num">$1.24</td>
+            <td class="num">82.7%</td>
+          </tr>
+          <tr>
+            <td>Base Case (Target Q1 2027)</td>
+            <td class="num">120,000</td>
+            <td class="num">$0.14</td>
+            <td class="num">$0.04</td>
+            <td class="num">$0.06</td>
+            <td class="num">$1.26</td>
+            <td class="num">84.0%</td>
+          </tr>
+          <tr>
+            <td>High SKU Churn (With $5 Cap Active)</td>
+            <td class="num">120,000</td>
+            <td class="num">$0.14</td>
+            <td class="num">$0.04</td>
+            <td class="num">$0.11</td>
+            <td class="num">$1.21</td>
+            <td class="num">80.7%</td>
+          </tr>
+          <tr>
+            <td>Upside Scale (Q4 2027)</td>
+            <td class="num">250,000</td>
+            <td class="num">$0.11</td>
+            <td class="num">$0.03</td>
+            <td class="num">$0.05</td>
+            <td class="num">$1.31</td>
+            <td class="num">87.3%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="footnote">
+        Note: Fixed engineering and compliance payroll ($1.12M annualized) reaches operating breakeven at 74,074 cleared parcels per month at base-case $1.26 gross profit per shipment (projected Month 5 post-launch, February 2027).
+      </p>
+    </section>
+  </main>
+</body>
+</html>

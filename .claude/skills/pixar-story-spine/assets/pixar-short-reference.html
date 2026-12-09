@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Pixar Visual Storytelling & Color Script Reference (Unofficial)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /*
+       * GOLDEN VISUAL REFERENCE FOR pixar-story-spine ANIMATED SHORTS
+       * Study and match these 4 craft pillars (never leave flat empty backgrounds
+       * or muddy full-screen color washes):
+       *
+       * 1. 4-Plane Atmospheric Depth:
+       *    - Plane 1 (Far): Deep night sky gradient (#070B16 -> #111C33) + misty skyline
+       *      silhouettes + staggered warm distant apartment windows + soft bokeh.
+       *    - Plane 2 (Glass): Subtle window mullions with specular highlight edges,
+       *      vertical glass condensation streaks, and diagonal parallax rain.
+       *    - Plane 3 (Midground Stage): Weathered sill with bevel highlight, dark wet
+       *      puddles that mirror the active light source, and layered props/shelter.
+       *    - Plane 4 (Character & Foreground): Articulated SVG character with dual
+       *      lighting (cool moonlight rim + warm key rim), grounded contact shadow,
+       *      and dark framing vignette that NEVER washes out edge shadows.
+       *
+       * 2. Pixar Color Script (Value Contrast Rule):
+       *    - Act 1-2 (Tension): Deep slate-navy shadows (#070C18..#162238) + 1 small
+       *      warm amber pool (#FFB84D) so the eye locks onto the character's spark.
+       *    - Act 3 (Low Point): Cold desaturated indigo (#050811) + tiny dying ember
+       *      (#E85D2A) so emotional vulnerability hits maximum contrast.
+       *    - Act 4 (Earned Climax): KEEP rich deep navy-chocolate shadows in the
+       *      corners (#130E18) while a localized jewel-like warm golden key light
+       *      (#FFD670 -> #FF9E2C) + crisp rim highlights on character/props + glowing
+       *      fireflies illuminate the focal area. NEVER flood the entire frame into
+       *      flat muddy yellow-brown haze!
+       */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        background: #060911;
+        overflow: hidden;
+        font-family: "EB Garamond", Georgia, serif;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #070b16;
+      }
+      .scene-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .vignette {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse 78% 72% at 52% 52%,
+          rgba(0, 0, 0, 0) 42%,
+          rgba(5, 8, 16, 0.52) 100%
+        );
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="6"
+    >
+      <svg
+        class="scene-svg"
+        viewBox="0 0 1920 1080"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="Pixar Color Script and 4-Plane Atmospheric Depth Reference"
+      >
+        <defs>
+          <!-- Plane 1: Deep Nocturnal Sky Gradient (never flat purple) -->
+          <linearGradient id="sky-cold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#060B17" />
+            <stop offset="52%" stop-color="#0F1B33" />
+            <stop offset="100%" stop-color="#192A47" />
+          </linearGradient>
+
+          <!-- Act 4 Localized Warm Atmosphere (keeps deep corners intact!) -->
+          <radialGradient id="bloom-key-light" cx="68%" cy="60%" r="48%">
+            <stop offset="0%" stop-color="#FFE58F" stop-opacity="0.92" />
+            <stop offset="22%" stop-color="#FFAE38" stop-opacity="0.52" />
+            <stop offset="56%" stop-color="#B8561A" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#0A0D18" stop-opacity="0" />
+          </radialGradient>
+
+          <!-- Distant City Fog Layer -->
+          <linearGradient id="city-mist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#13223D" stop-opacity="0" />
+            <stop offset="100%" stop-color="#1B2E4E" stop-opacity="0.55" />
+          </linearGradient>
+
+          <!-- Sill Surface & Wet Specular Edge -->
+          <linearGradient id="sill-top" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#293852" />
+            <stop offset="100%" stop-color="#162033" />
+          </linearGradient>
+          <linearGradient id="sill-front" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#121A2A" />
+            <stop offset="100%" stop-color="#070B14" />
+          </linearGradient>
+
+          <!-- Character Brass/Enamel Shading + Crisp Warm Rim -->
+          <linearGradient id="bot-body" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#4A5D7A" />
+            <stop offset="48%" stop-color="#253349" />
+            <stop offset="100%" stop-color="#141C2B" />
+          </linearGradient>
+          <linearGradient id="bot-warm-rim" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFE28A" stop-opacity="0.95" />
+            <stop offset="35%" stop-color="#FF9F38" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#FF9F38" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="pot-clay" x1="0" y1="0" x2="1" y2="0.2">
+            <stop offset="0%" stop-color="#7D3B26" />
+            <stop offset="55%" stop-color="#B85C3A" />
+            <stop offset="100%" stop-color="#DF8352" />
+          </linearGradient>
+
+          <radialGradient id="spark-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFDF0" stop-opacity="1" />
+            <stop offset="30%" stop-color="#FFD466" stop-opacity="0.92" />
+            <stop offset="70%" stop-color="#F58529" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#F58529" stop-opacity="0" />
+          </radialGradient>
+
+          <filter id="soft-blur" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="8" />
+          </filter>
+          <filter id="bokeh-blur" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="14" />
+          </filter>
+        </defs>
+
+        <!-- CAMERA GROUP -->
+        <g id="camera">
+          <!-- PLANE 1: DEEP NOCTURNAL SKY + LAYERED CITY SKYLINE -->
+          <rect x="-80" y="-60" width="2080" height="1200" fill="url(#sky-cold)" />
+
+          <!-- Far City Silhouette Layer (Muted Slate Depth) -->
+          <g id="city-far" opacity="0.72">
+            <rect x="60" y="340" width="160" height="520" fill="#0B1324" />
+            <rect x="240" y="260" width="190" height="600" fill="#0A1120" />
+            <rect x="460" y="380" width="140" height="480" fill="#0C1527" />
+            <rect x="640" y="210" width="210" height="650" fill="#09101E" />
+            <rect x="910" y="300" width="170" height="560" fill="#0B1324" />
+            <rect x="1120" y="240" width="220" height="620" fill="#09101E" />
+            <rect x="1390" y="330" width="180" height="530" fill="#0B1425" />
+            <rect x="1600" y="270" width="240" height="590" fill="#0A1120" />
+          </g>
+
+          <!-- Near City Silhouettes + Warm Glowing Windows -->
+          <g id="city-near">
+            <rect x="130" y="420" width="210" height="440" fill="#0E182B" />
+            <rect x="520" y="350" width="240" height="510" fill="#0D1628" />
+            <rect x="1010" y="390" width="230" height="470" fill="#0E182B" />
+            <rect x="1480" y="360" width="250" height="500" fill="#0C1526" />
+            <!-- Warm distant apartment windows (staggered, lived-in world) -->
+            <g fill="#F6C873" opacity="0.65">
+              <rect x="160" y="460" width="16" height="22" rx="2" />
+              <rect x="196" y="460" width="16" height="22" rx="2" opacity="0.4" />
+              <rect x="268" y="510" width="16" height="22" rx="2" />
+              <rect x="196" y="575" width="16" height="22" rx="2" opacity="0.8" />
+              <rect x="556" y="400" width="18" height="24" rx="2" />
+              <rect x="630" y="400" width="18" height="24" rx="2" opacity="0.45" />
+              <rect x="594" y="472" width="18" height="24" rx="2" opacity="0.85" />
+              <rect x="674" y="534" width="18" height="24" rx="2" />
+              <rect x="1048" y="446" width="18" height="24" rx="2" opacity="0.7" />
+              <rect x="1126" y="510" width="18" height="24" rx="2" />
+              <rect x="1520" y="420" width="18" height="24" rx="2" />
+              <rect x="1608" y="492" width="18" height="24" rx="2" opacity="0.75" />
+            </g>
+            <!-- Soft warm city bokeh spheres -->
+            <g filter="url(#bokeh-blur)" opacity="0.38">
+              <circle cx="310" cy="490" r="36" fill="#FFBE5C" />
+              <circle cx="820" cy="430" r="46" fill="#6AA8FF" />
+              <circle cx="1320" cy="470" r="40" fill="#FFBE5C" />
+              <circle cx="1690" cy="520" r="32" fill="#8CC2FF" />
+            </g>
+          </g>
+
+          <rect x="0" y="520" width="1920" height="310" fill="url(#city-mist)" />
+
+          <!-- PLANE 2: WINDOW MULLIONS + CONDENSATION STREAKS + RAIN -->
+          <g id="window-frame">
+            <rect x="0" y="0" width="52" height="820" fill="#0B111F" />
+            <rect x="1868" y="0" width="52" height="820" fill="#0B111F" />
+            <rect x="0" y="0" width="1920" height="44" fill="#0B111F" />
+            <rect x="944" y="0" width="32" height="820" fill="#0D1424" />
+            <rect x="944" y="0" width="3" height="820" fill="#2A3B59" opacity="0.55" />
+            <rect x="0" y="410" width="1920" height="24" fill="#0D1424" />
+            <rect x="0" y="410" width="1920" height="2" fill="#2A3B59" opacity="0.45" />
+          </g>
+
+          <!-- Diagonal Rain Streaks (Deterministic) -->
+          <g id="rain-layer" stroke="#9EC5FF" stroke-linecap="round" opacity="0.32">
+            <line x1="220" y1="80" x2="188" y2="210" stroke-width="2" />
+            <line x1="510" y1="140" x2="476" y2="285" stroke-width="1.8" />
+            <line x1="780" y1="60" x2="748" y2="195" stroke-width="2.2" />
+            <line x1="1080" y1="120" x2="1046" y2="265" stroke-width="1.8" />
+            <line x1="1390" y1="90" x2="1356" y2="235" stroke-width="2" />
+            <line x1="1680" y1="160" x2="1648" y2="295" stroke-width="1.6" />
+          </g>
+
+          <!-- PLANE 3: MIDGROUND WINDOWSILL + WET PUDDLE REFLECTIONS -->
+          <g id="windowsill">
+            <polygon points="0,810 1920,810 1920,870 0,870" fill="url(#sill-top)" />
+            <line x1="0" y1="811" x2="1920" y2="811" stroke="#4D6894" stroke-width="2" opacity="0.65" />
+            <rect x="0" y="870" width="1920" height="210" fill="url(#sill-front)" />
+            <!-- Reflective Puddle Mirroring Warm Light -->
+            <ellipse cx="910" cy="842" rx="185" ry="15" fill="#182742" opacity="0.85" />
+            <ellipse id="puddle-warm-ref" cx="945" cy="842" rx="110" ry="9" fill="#FFBE55" opacity="0.16" filter="url(#soft-blur)" />
+            <ellipse cx="1290" cy="844" rx="140" ry="13" fill="#182742" opacity="0.8" />
+          </g>
+
+          <!-- LOCALIZED JEWEL-LIKE KEY LIGHT (NEVER WASHES OUT CORNERS!) -->
+          <rect id="bloom-wash" x="0" y="0" width="1920" height="1080" fill="url(#bloom-key-light)" opacity="0.2" />
+
+          <!-- PLANE 4: CLAY POT + GOLDEN FLOWER + ARTICULATED MILO RIG -->
+          <g id="pot-and-flower" transform="translate(1285, 670)">
+            <!-- Grounded Contact Shadow -->
+            <ellipse cx="0" cy="170" rx="108" ry="16" fill="#04070E" opacity="0.72" />
+            <!-- Clay Pot -->
+            <polygon points="-74,24 74,24 58,166 -58,166" fill="url(#pot-clay)" stroke="#4C2214" stroke-width="2.5" />
+            <rect x="-86" y="0" width="172" height="30" rx="6" fill="url(#pot-clay)" stroke="#4C2214" stroke-width="2.5" />
+            <ellipse cx="0" cy="6" rx="72" ry="10" fill="#3B231A" />
+            <!-- Luminous Golden Flower -->
+            <g id="flower-bloom">
+              <path d="M0,4 Q-6,-58 0,-116" stroke="#7ED96E" stroke-width="8" stroke-linecap="round" fill="none" />
+              <path d="M-2,-52 Q-46,-76 -54,-46 Q-28,-28 -2,-44" fill="#63B959" />
+              <path d="M2,-66 Q48,-90 56,-60 Q28,-42 2,-58" fill="#7CD46E" />
+              <circle cx="0" cy="-126" r="115" fill="url(#spark-glow)" opacity="0.85" />
+              <g fill="#FFE478" stroke="#F59E0B" stroke-width="2">
+                <ellipse cx="0" cy="-164" rx="16" ry="30" />
+                <ellipse cx="0" cy="-88" rx="16" ry="30" />
+                <ellipse cx="-38" cy="-126" rx="30" ry="16" />
+                <ellipse cx="38" cy="-126" rx="30" ry="16" />
+                <ellipse cx="-27" cy="-153" rx="15" ry="26" transform="rotate(-45 -27 -153)" />
+                <ellipse cx="27" cy="-153" rx="15" ry="26" transform="rotate(45 27 -153)" />
+                <ellipse cx="-27" cy="-99" rx="15" ry="26" transform="rotate(45 -27 -99)" />
+                <ellipse cx="27" cy="-99" rx="15" ry="26" transform="rotate(-45 27 -99)" />
+              </g>
+              <circle cx="0" cy="-126" r="24" fill="#FFFBEB" />
+            </g>
+          </g>
+
+          <!-- Articulated Character Rig (Dual Lighting: Cool Body + Crisp Warm Rim) -->
+          <g id="milo-root">
+            <g id="milo-body">
+              <ellipse cx="1010" cy="842" rx="72" ry="13" fill="#04070E" opacity="0.72" />
+              <!-- Feet -->
+              <ellipse cx="984" cy="832" rx="22" ry="11" fill="#D99B3D" stroke="#182235" stroke-width="2.5" />
+              <ellipse cx="1036" cy="832" rx="22" ry="11" fill="#D99B3D" stroke="#182235" stroke-width="2.5" />
+              <!-- Torso with Cool Shadow + Crisp Warm Right Rim -->
+              <circle cx="1010" cy="756" r="68" fill="url(#bot-body)" stroke="#131B2B" stroke-width="3" />
+              <path d="M1010,690 A66,66 0 0,1 1010,822" fill="none" stroke="url(#bot-warm-rim)" stroke-width="7" />
+              <!-- Empty Glass Chest (Honest Sacrifice Payoff) -->
+              <circle cx="1010" cy="758" r="38" fill="#101828" stroke="#D9A048" stroke-width="4" />
+              <path d="M986,742 A28,28 0 0,1 1024,732" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.32" stroke-linecap="round" />
+              <!-- Arms -->
+              <path d="M944,748 Q914,768 928,794" fill="none" stroke="#3A4B66" stroke-width="14" stroke-linecap="round" />
+              <path d="M1076,748 Q1108,766 1094,794" fill="none" stroke="#F4B858" stroke-width="14" stroke-linecap="round" />
+              <!-- Head + Happy Curved Eyes Facing Flower -->
+              <g id="milo-head">
+                <line x1="1010" y1="628" x2="1010" y2="600" stroke="#D9A048" stroke-width="5" stroke-linecap="round" />
+                <circle cx="1010" cy="592" r="10" fill="none" stroke="#F4C46A" stroke-width="4" />
+                <rect x="954" y="624" width="112" height="72" rx="34" fill="url(#bot-body)" stroke="#131B2B" stroke-width="3" />
+                <path d="M1032,626 A34,34 0 0,1 1064,660 A34,34 0 0,1 1032,694" fill="none" stroke="#FFE28A" stroke-width="4" opacity="0.88" />
+                <rect x="968" y="638" width="84" height="44" rx="22" fill="#0B111E" />
+                <!-- Expressive Smiling Eyes (^ ^) -->
+                <path d="M984,662 Q994,648 1004,662" fill="none" stroke="#FFF4C2" stroke-width="4.5" stroke-linecap="round" />
+                <path d="M1022,662 Q1032,648 1042,662" fill="none" stroke="#FFF4C2" stroke-width="4.5" stroke-linecap="round" />
+                <path d="M1006,670 Q1014,678 1022,670" fill="none" stroke="#FFE28A" stroke-width="3" stroke-linecap="round" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Floating Warm Fireflies (Localized Around Bloom) -->
+          <g id="fireflies" fill="#FFE680">
+            <circle cx="1140" cy="490" r="4" opacity="0.9" />
+            <circle cx="1210" cy="430" r="6" opacity="0.85" />
+            <circle cx="1370" cy="460" r="5" opacity="0.95" />
+            <circle cx="1440" cy="540" r="4" opacity="0.8" />
+            <circle cx="1180" cy="610" r="3.5" opacity="0.75" />
+            <circle cx="1395" cy="620" r="5.5" opacity="0.9" />
+          </g>
+        </g>
+      </svg>
+      <div class="vignette"></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#bloom-wash", { opacity: 0.15 }, { opacity: 0.92, duration: 2.2, ease: "power2.out" }, 0.4);
+      tl.fromTo("#puddle-warm-ref", { opacity: 0.12 }, { opacity: 0.65, duration: 2.2, ease: "power2.out" }, 0.4);
+      tl.fromTo("#flower-bloom", { scale: 0.2, svgOrigin: "0 4" }, { scale: 1, duration: 1.4, ease: "back.out(1.7)" }, 0.6);
+      tl.fromTo("#fireflies", { y: 36, opacity: 0 }, { y: -18, opacity: 1, duration: 3.4, ease: "sine.out" }, 1.2);
+      tl.fromTo("#milo-head", { rotation: -4, svgOrigin: "1010 696" }, { rotation: 3, duration: 1.8, ease: "sine.inOut" }, 1.0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
