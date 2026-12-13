@@ -34,6 +34,23 @@
   "verification_status": "VERIFIED_LOCAL"
  },
  {
+  "asset_id": "common-magazine-cover-16x9",
+  "episode_id": "all",
+  "scene_id": "end",
+  "media_type": "image/jpeg",
+  "source_page_url": "channel-owned banner (provided by channel owner in chat, 2560x1440)",
+  "verified_download_url": null,
+  "local_path": "public/assets/common/magazine-cover-16x9.jpg",
+  "author": "LeoPpa channel",
+  "license": "channel-owned",
+  "attribution": "none required",
+  "commercial_use_status": "owner asset, approved for channel use",
+  "width": 1920,
+  "height": 1080,
+  "duration_seconds": null,
+  "verification_status": "VERIFIED_LOCAL (resized from 2560x1440)"
+ },
+ {
   "asset_id": "font-dohyeon",
   "episode_id": "all",
   "scene_id": "all",

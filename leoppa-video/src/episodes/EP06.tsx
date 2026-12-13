@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate} from 'remotion';
+import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, interpolate} from 'remotion';
 import data from '../data/ep06.json';
 import {C, EN, KO, Chrome, Leo, SpeedBg, Watermark, ease, outline, pop, useBrandFonts} from '../components/brand';
 import {Chevron, QuizCard, TYPE} from '../components/card';
@@ -23,7 +23,7 @@ const hl = (text: string, col: string) => {
 const Subtitles: React.FC = () => {
   const f = useCurrentFrame(), t = f / FPS;
   const l = data.lines.find((x) => t >= x.start - 0.05 && t <= x.end + 0.3);
-  if (!l) return null;
+  if (!l || t >= SC[SC.length - 1].start) return null; // ending is visual-only (keeps buttons clear)
   const a = ease(f, Math.round(l.start * FPS) - 2, Math.round(l.start * FPS) + 4);
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: 810, height: 100, display: 'flex', justifyContent: 'center', opacity: a}}>
@@ -202,36 +202,31 @@ const Check: React.FC = () => (
 const End: React.FC<{s: Scene}> = ({s}) => {
   const f = useCurrentFrame();
   const like = f >= 21, sub = f >= 42, bell = f >= 63, badge = f >= 78;
+  const zoom = 1 + ease(f, 0, 150) * 0.02;
   return (
-    <AbsoluteFill style={{background: C.mag}}>
-      {/* red cover: masthead + Leo */}
-      <div style={{position: 'absolute', left: 58, top: 112, fontFamily: EN, fontSize: 30, color: C.white, letterSpacing: 2}}>@leoppa_kr</div>
-      <div style={{position: 'absolute', left: 50, top: 150, fontFamily: EN, fontSize: 150, color: C.white, lineHeight: 0.9, letterSpacing: -4, opacity: ease(f, 0, 8)}}>LEOPPA</div>
-      <div style={{position: 'absolute', left: 58, top: 292, fontFamily: EN, fontSize: 28, color: C.navy, letterSpacing: 6}}>EXPLORE. DISCOVER. CREATE.</div>
-      <Leo right={1920 - 870} bottom={230} height={480} bounceAt={78} />
-      {/* cream panel */}
-      <div style={{position: 'absolute', left: 900, top: 0, right: 0, height: 850, background: C.cream}}>
-        <div style={{position: 'absolute', left: 70, top: 130, fontFamily: EN, fontSize: 26, color: C.ink, letterSpacing: 6}}>VOL. 01 — WINTER 2026</div>
-        <div style={{position: 'absolute', left: 70, top: 190, fontFamily: KO, fontSize: 150, color: C.ink, lineHeight: 1}}>레오빠</div>
-        <div style={{position: 'absolute', left: 74, top: 345, fontFamily: EN, fontSize: 74, color: C.mag}}>LeoPpa</div>
-        <div style={{position: 'absolute', left: 76, top: 428, fontFamily: EN, fontSize: 32, color: '#6b6b6b'}}>@leoppa_kr</div>
-        <div style={{position: 'absolute', left: 70, top: 540, display: 'flex', gap: 30}}>
-          <div style={{display: 'flex', alignItems: 'center', gap: 14, background: like ? C.lime : C.ink, color: like ? C.navy : C.white, fontFamily: KO, fontSize: 40, padding: '14px 34px', borderRadius: 40, transform: `scale(${like ? pop(f, 21, 8) : 1})`}}><Thumb on={like} />좋아요</div>
-          <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, minWidth: 260, background: sub ? C.ink : C.red, color: C.white, fontFamily: KO, fontSize: 40, padding: '14px 34px', borderRadius: 40, transform: `scale(${sub ? pop(f, 42, 8) : 1})`}}>
-            {sub ? <><Bell />구독중<Check /></> : '구독'}</div>
-        </div>
-        {like && <div style={{position: 'absolute', left: 96, top: 486, transform: `rotate(-8deg) scale(${pop(f, 21, 8)})`, background: C.gold, color: C.ink, fontFamily: KO, fontSize: 36, padding: '2px 16px', borderRadius: 10}}>꾹!</div>}
-        {bell && <div style={{position: 'absolute', left: 740, top: 552, transform: `rotate(4deg) scale(${pop(f, 63, 8)})`, background: C.ink, color: C.lime, fontFamily: KO, fontSize: 40, padding: '6px 22px', borderRadius: 12}}>알림 설정!</div>}
-        {badge && <div style={{position: 'absolute', left: 70, top: 690, transform: `rotate(-3deg) scale(${pop(f, 78, 10)})`, transformOrigin: 'left center', background: C.ink, color: C.lime, fontFamily: KO, fontSize: 62, padding: '8px 30px', borderRadius: 14}}>오빤 레오빠 스타일!</div>}
+    <AbsoluteFill style={{background: C.ink}}>
+      {/* channel-owned magazine cover art (cream panel + red cover with 3D Leo) */}
+      <Img src={staticFile('assets/common/magazine-cover-16x9.jpg')} style={{position: 'absolute', inset: 0, width: 1920, height: 1080, transform: `scale(${zoom})`, transformOrigin: '1300px 450px'}} />
+      <div style={{position: 'absolute', left: 1700, top: 112, fontFamily: EN, fontSize: 28, color: C.white, letterSpacing: 2}}>@leoppa_kr</div>
+      {/* cover the small tagline line so the buttons sit on clean paper */}
+      <div style={{position: 'absolute', left: 360, top: 700, width: 518, height: 162, background: 'rgb(246,239,223)'}} />
+      <div style={{position: 'absolute', left: 403, top: 720, display: 'flex', gap: 20}}>
+        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, width: 220, height: 66, background: like ? C.lime : C.ink, color: like ? C.navy : C.white, fontFamily: KO, fontSize: 34, borderRadius: 40, transform: `scale(${like ? pop(f, 21, 8) : 1})`}}><Thumb on={like} />좋아요</div>
+        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, width: 220, height: 66, background: sub ? C.ink : C.red, color: C.white, fontFamily: KO, fontSize: 34, borderRadius: 40, transform: `scale(${sub ? pop(f, 42, 8) : 1})`}}>
+          {sub ? <><Bell />구독중<Check /></> : '구독'}</div>
       </div>
-      {/* barcode bar: content above the y=950 UI line, black fill to the bottom */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 850, bottom: 0, background: C.ink}}>
-        <svg width={260} height={70} style={{position: 'absolute', left: 60, top: 15}}>
-          {Array.from({length: 46}, (_, i) => <rect key={i} x={i * 5.6} y={0} width={[1, 2, 3, 1, 2][i % 5] * 1.2} height={58} fill={C.white} />)}
-        </svg>
-        <div style={{position: 'absolute', left: 360, top: 18, fontFamily: KO, fontSize: 44, color: C.white}}>좋아요, 구독 꾹꾹!</div>
-        <div style={{position: 'absolute', right: 70, top: 22, fontFamily: EN, fontSize: 30, color: C.lime, letterSpacing: 3}}>LIKE &amp; SUBSCRIBE!</div>
-        <div style={{position: 'absolute', right: 70, top: 62, fontFamily: EN, fontSize: 18, color: '#9a9a9a', letterSpacing: 4}}>© 2026 LEOPPA  @leoppa_kr  YOUTUBE  SEOUL</div>
+      {like && <div style={{position: 'absolute', left: 318, top: 698, transform: `rotate(-10deg) scale(${pop(f, 21, 8)})`, background: C.gold, color: C.ink, fontFamily: KO, fontSize: 34, padding: '2px 14px', borderRadius: 10}}>꾹!</div>}
+      {bell && <div style={{position: 'absolute', left: 673, top: 800, transform: `rotate(3deg) scale(${pop(f, 63, 8)})`, background: C.ink, color: C.lime, fontFamily: KO, fontSize: 32, padding: '2px 18px', borderRadius: 10}}>알림 설정!</div>}
+      {badge && <div style={{position: 'absolute', left: 1010, top: 720, transform: `rotate(-4deg) scale(${pop(f, 78, 10)})`, transformOrigin: 'center', background: C.ink, color: C.lime, fontFamily: KO, fontSize: 70, padding: '8px 34px', borderRadius: 14, boxShadow: '0 10px 30px rgba(0,0,0,.4)'}}>오빤 레오빠 스타일!</div>}
+      {/* barcode bar: starts at y=862, all content above the y=950 UI line, black fill to the bottom */}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 862, bottom: 0, background: C.ink, borderTop: `4px solid ${C.lime}`}}>
+        <div style={{position: 'absolute', left: 110, top: 12, width: 200, height: 66, background: C.cream, padding: '6px 10px', boxSizing: 'border-box'}}>
+          <svg width={180} height={54}>{Array.from({length: 34}, (_, i) => <rect key={i} x={i * 5.2} y={0} width={[1, 2, 3, 1, 2][i % 5] * 1.1} height={54} fill={C.ink} />)}</svg>
+        </div>
+        <div style={{position: 'absolute', left: 350, top: 10, fontFamily: KO, fontSize: 40, color: C.white}}>좋아요, 구독 꾹꾹!</div>
+        <div style={{position: 'absolute', left: 352, top: 58, fontFamily: EN, fontSize: 20, color: C.lime, letterSpacing: 4}}>@leoppa_kr   YOUTUBE   SEOUL</div>
+        <div style={{position: 'absolute', right: 70, top: 14, fontFamily: EN, fontSize: 30, color: C.lime, letterSpacing: 3}}>LIKE &amp; SUBSCRIBE!</div>
+        <div style={{position: 'absolute', right: 70, top: 56, fontFamily: EN, fontSize: 18, color: '#9a9a9a', letterSpacing: 4}}>© 2026 LEOPPA</div>
       </div>
     </AbsoluteFill>
   );
