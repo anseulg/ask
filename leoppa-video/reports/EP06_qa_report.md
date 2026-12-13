@@ -18,7 +18,7 @@ Review sheet (1 frame per second, 30 tiles): `output/EP06_preview_review.jpg`.
 | Real names / faces / source credits | PASS: none |
 
 ## Open items before the full export
-1. The V-pose Leo asset for the ending is PENDING. The bust image is used for now.
+1. Ending: a vector V-sign hand (src/components/vhand.tsx) pops up beside the cover-art Leo. A true 3D V-pose render (prompt in prompts/EP06_image_prompts.md) is still PENDING as an upgrade.
 2. File size: the preview is 18.4 MB per 30 s. The full 4:16 cut needs CRF / bitrate tuning to stay at or under 25 MB. Plan: two-pass at about 0.6 Mbps video, since flat graphics compress well. Check the result visually.
 3. TTS (edge-tts, Microsoft neural voice): confirm the terms of service before monetized use, or replace it with a licensed TTS such as ElevenLabs on a paid plan.
 4. Benchmark research is blocked (YouTube is not reachable).

@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, interpo
 import data from '../data/ep06.json';
 import {C, EN, KO, Chrome, Leo, SpeedBg, Watermark, ease, outline, pop, useBrandFonts} from '../components/brand';
 import {Chevron, QuizCard, TYPE} from '../components/card';
+import {VHand} from '../components/vhand';
 
 const FPS = 30;
 type Scene = (typeof data.scenes)[number] & Record<string, any>;
@@ -207,6 +208,19 @@ const End: React.FC<{s: Scene}> = ({s}) => {
     <AbsoluteFill style={{background: C.ink}}>
       {/* channel-owned magazine cover art (cream panel + red cover with 3D Leo) */}
       <Img src={staticFile('assets/common/magazine-cover-16x9.jpg')} style={{position: 'absolute', inset: 0, width: 1920, height: 1080, transform: `scale(${zoom})`, transformOrigin: '1300px 450px'}} />
+      {/* cover headlines: fill the empty top of the cream panel (x=380~860, y=110~345) */}
+      <div style={{position: 'absolute', left: 386, top: 112, opacity: ease(f, 0, 10)}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
+          <div style={{background: C.mag, color: C.white, fontFamily: EN, fontSize: 20, letterSpacing: 3, padding: '4px 12px'}}>COVER STORY</div>
+          <div style={{fontFamily: EN, fontSize: 18, color: '#6b6b6b', letterSpacing: 2}}>EP06 POKÉMON QUIZ</div>
+        </div>
+        <div style={{fontFamily: KO, fontSize: 66, color: C.ink, lineHeight: 1.08, marginTop: 14}}>진화 퀴즈 <span style={{color: C.mag}}>20문제</span></div>
+        <div style={{fontFamily: KO, fontSize: 66, color: C.ink, lineHeight: 1.08}}>끝까지 완주!</div>
+        <div style={{fontFamily: EN, fontSize: 19, color: '#6b6b6b', letterSpacing: 2, marginTop: 10}}>EASY  NORMAL  HARD  EXPERT</div>
+      </div>
+      {/* V-sign: rises from the bottom after the badge, then wiggles (PSY-style) */}
+      {f >= 84 && <div style={{position: 'absolute', left: 1625, top: 470 + (1 - ease(f, 84, 96)) * 420,
+        transform: `rotate(${-14 + Math.sin((f - 84) / 4) * 7}deg)`, transformOrigin: '50% 90%'}}><VHand height={420} /></div>}
       <div style={{position: 'absolute', left: 1700, top: 112, fontFamily: EN, fontSize: 28, color: C.white, letterSpacing: 2}}>@leoppa_kr</div>
       {/* cover the small tagline line so the buttons sit on clean paper */}
       <div style={{position: 'absolute', left: 360, top: 700, width: 518, height: 162, background: 'rgb(246,239,223)'}} />
@@ -217,7 +231,6 @@ const End: React.FC<{s: Scene}> = ({s}) => {
       </div>
       {like && <div style={{position: 'absolute', left: 318, top: 698, transform: `rotate(-10deg) scale(${pop(f, 21, 8)})`, background: C.gold, color: C.ink, fontFamily: KO, fontSize: 34, padding: '2px 14px', borderRadius: 10}}>꾹!</div>}
       {bell && <div style={{position: 'absolute', left: 673, top: 800, transform: `rotate(3deg) scale(${pop(f, 63, 8)})`, background: C.ink, color: C.lime, fontFamily: KO, fontSize: 32, padding: '2px 18px', borderRadius: 10}}>알림 설정!</div>}
-      {badge && <div style={{position: 'absolute', left: 1010, top: 720, transform: `rotate(-4deg) scale(${pop(f, 78, 10)})`, transformOrigin: 'center', background: C.ink, color: C.lime, fontFamily: KO, fontSize: 70, padding: '8px 34px', borderRadius: 14, boxShadow: '0 10px 30px rgba(0,0,0,.4)'}}>오빤 레오빠 스타일!</div>}
       {/* barcode bar: starts at y=862, all content above the y=950 UI line, black fill to the bottom */}
       <div style={{position: 'absolute', left: 0, right: 0, top: 862, bottom: 0, background: C.ink, borderTop: `4px solid ${C.lime}`}}>
         <div style={{position: 'absolute', left: 110, top: 12, width: 200, height: 66, background: C.cream, padding: '6px 10px', boxSizing: 'border-box'}}>
@@ -225,6 +238,7 @@ const End: React.FC<{s: Scene}> = ({s}) => {
         </div>
         <div style={{position: 'absolute', left: 350, top: 10, fontFamily: KO, fontSize: 40, color: C.white}}>좋아요, 구독 꾹꾹!</div>
         <div style={{position: 'absolute', left: 352, top: 58, fontFamily: EN, fontSize: 20, color: C.lime, letterSpacing: 4}}>@leoppa_kr   YOUTUBE   SEOUL</div>
+        {badge && <div style={{position: 'absolute', left: 860, top: 8, transform: `rotate(-2deg) scale(${pop(f, 78, 10)})`, background: C.lime, color: C.ink, fontFamily: KO, fontSize: 50, padding: '2px 28px', borderRadius: 12}}>오빤 레오빠 스타일!</div>}
         <div style={{position: 'absolute', right: 70, top: 14, fontFamily: EN, fontSize: 30, color: C.lime, letterSpacing: 3}}>LIKE &amp; SUBSCRIBE!</div>
         <div style={{position: 'absolute', right: 70, top: 56, fontFamily: EN, fontSize: 18, color: '#9a9a9a', letterSpacing: 4}}>© 2026 LEOPPA</div>
       </div>
