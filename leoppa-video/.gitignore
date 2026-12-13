@@ -1,0 +1,4 @@
+node_modules/
+output/
+public/audio/**/*.wav
+public/audio/**/*.mp3

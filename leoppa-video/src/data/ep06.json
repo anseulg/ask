@@ -1,0 +1,1506 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "total": 256.41,
+ "durationInFrames": 7692,
+ "scenes": [
+  {
+   "scene_id": "intro",
+   "kind": "intro",
+   "start": 0,
+   "end": 7.503,
+   "start_frame": 0,
+   "duration_frames": 225,
+   "narration_ko": "첫 번째 모습만 보고, 최종 진화형을 맞힐 수 있을까요? 쉬움부터 전문가까지 스무 문제! 몇 개 맞히는지 세어 보세요!",
+   "subtitle_en": "Can you name the final evolution from the first form alone? 20 questions, from Easy to Expert. Keep count of your score!",
+   "transition": "whoosh",
+   "camera_motion": "slow push-in",
+   "visual_description": "Five first-form cards fan out and flip to question marks; 20-question counter; Leo reacts.",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "첫 모습만 보고 / 최종 진화형 맞히기! / 20문제 EASY > EXPERT",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "sub drop + shimmer",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "level_easy",
+   "kind": "level",
+   "start": 7.503,
+   "end": 9.747,
+   "start_frame": 225,
+   "duration_frames": 67,
+   "level": "easy",
+   "narration_ko": "첫 번째 단계, 쉬움!",
+   "subtitle_en": "Level 1: Easy!",
+   "transition": "sub drop",
+   "camera_motion": "scale pop",
+   "visual_description": "Full-screen EASY level card",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix"
+   ],
+   "overlay_text": "EASY",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh + sub drop",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q01",
+   "kind": "question",
+   "start": 9.747,
+   "end": 19.595,
+   "start_frame": 292,
+   "duration_frames": 296,
+   "n": 1,
+   "level": "easy",
+   "type": "fire",
+   "chain_ko": [
+    "파이리",
+    "리자드",
+    "리자몽"
+   ],
+   "chain_en": [
+    "Charmander",
+    "Charmeleon",
+    "Charizard"
+   ],
+   "countdown": [
+    12.697,
+    17.697
+   ],
+   "reveal": 17.697,
+   "narration_ko": "1번! 파이리의 최종 진화형은? 정답은 리자몽!",
+   "subtitle_en": "Q1. What is Charmander's final evolution? It's Charizard!",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q1: Charmander card, 5-second countdown, reveal Charizard with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "파이리의 최종 진화형은? / 정답 리자몽",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q02",
+   "kind": "question",
+   "start": 19.595,
+   "end": 29.399,
+   "start_frame": 588,
+   "duration_frames": 294,
+   "n": 2,
+   "level": "easy",
+   "type": "water",
+   "chain_ko": [
+    "꼬부기",
+    "어니부기",
+    "거북왕"
+   ],
+   "chain_en": [
+    "Squirtle",
+    "Wartortle",
+    "Blastoise"
+   ],
+   "countdown": [
+    22.512,
+    27.512
+   ],
+   "reveal": 27.512,
+   "narration_ko": "2번! 꼬부기의 최종 진화형은? 정답은 거북왕!",
+   "subtitle_en": "Q2. What is Squirtle's final evolution? It's Blastoise!",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q2: Squirtle card, 5-second countdown, reveal Blastoise with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "꼬부기의 최종 진화형은? / 정답 거북왕",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q03",
+   "kind": "question",
+   "start": 29.399,
+   "end": 39.325,
+   "start_frame": 882,
+   "duration_frames": 298,
+   "n": 3,
+   "level": "easy",
+   "type": "grass",
+   "chain_ko": [
+    "이상해씨",
+    "이상해풀",
+    "이상해꽃"
+   ],
+   "chain_en": [
+    "Bulbasaur",
+    "Ivysaur",
+    "Venusaur"
+   ],
+   "countdown": [
+    32.451,
+    37.451
+   ],
+   "reveal": 37.451,
+   "narration_ko": "3번! 이상해씨의 최종 진화형은? 정답은 이상해꽃!",
+   "subtitle_en": "Q3. What is Bulbasaur's final evolution? It's Venusaur!",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q3: Bulbasaur card, 5-second countdown, reveal Venusaur with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "이상해씨의 최종 진화형은? / 정답 이상해꽃",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q04",
+   "kind": "question",
+   "start": 39.325,
+   "end": 52.378,
+   "start_frame": 1180,
+   "duration_frames": 391,
+   "n": 4,
+   "level": "easy",
+   "type": "electric",
+   "chain_ko": [
+    "피카츄",
+    "라이츄"
+   ],
+   "chain_en": [
+    "Pikachu",
+    "Raichu"
+   ],
+   "countdown": [
+    42.253,
+    47.253
+   ],
+   "reveal": 47.253,
+   "narration_ko": "4번! 피카츄의 최종 진화형은? 정답은 라이츄! 피카츄는 천둥의돌을 쓰면 라이츄로 진화해요.",
+   "subtitle_en": "Q4. What is Pikachu's final evolution? It's Raichu! Pikachu evolves with a Thunder Stone.",
+   "note": "Alolan Raichu exists in the Alola region; standard Raichu used.",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q4: Pikachu card, 5-second countdown, reveal Raichu with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "피카츄의 최종 진화형은? / 정답 라이츄",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q05",
+   "kind": "question",
+   "start": 52.378,
+   "end": 65.687,
+   "start_frame": 1571,
+   "duration_frames": 400,
+   "n": 5,
+   "level": "easy",
+   "type": "fish",
+   "chain_ko": [
+    "잉어킹",
+    "갸라도스"
+   ],
+   "chain_en": [
+    "Magikarp",
+    "Gyarados"
+   ],
+   "countdown": [
+    55.48,
+    60.48
+   ],
+   "reveal": 60.48,
+   "narration_ko": "5번! 잉어킹의 최종 진화형은? 정답은 갸라도스! 약해 보이는 잉어킹이 강한 갸라도스로 변신해요.",
+   "subtitle_en": "Q5. What is Magikarp's final evolution? It's Gyarados! The weak-looking Magikarp turns into mighty Gyarados.",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q5: Magikarp card, 5-second countdown, reveal Gyarados with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "잉어킹의 최종 진화형은? / 정답 갸라도스",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "level_normal",
+   "kind": "level",
+   "start": 65.687,
+   "end": 67.885,
+   "start_frame": 1971,
+   "duration_frames": 66,
+   "level": "normal",
+   "narration_ko": "두 번째 단계, 보통!",
+   "subtitle_en": "Level 2: Normal!",
+   "transition": "sub drop",
+   "camera_motion": "scale pop",
+   "visual_description": "Full-screen NORMAL level card",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix"
+   ],
+   "overlay_text": "NORMAL",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh + sub drop",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q06",
+   "kind": "question",
+   "start": 67.885,
+   "end": 77.738,
+   "start_frame": 2037,
+   "duration_frames": 295,
+   "n": 6,
+   "level": "normal",
+   "type": "dragon",
+   "chain_ko": [
+    "미뇽",
+    "신뇽",
+    "망나뇽"
+   ],
+   "chain_en": [
+    "Dratini",
+    "Dragonair",
+    "Dragonite"
+   ],
+   "countdown": [
+    70.863,
+    75.863
+   ],
+   "reveal": 75.863,
+   "narration_ko": "6번! 미뇽의 최종 진화형은? 정답은 망나뇽!",
+   "subtitle_en": "Q6. What is Dratini's final evolution? It's Dragonite!",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q6: Dratini card, 5-second countdown, reveal Dragonite with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "미뇽의 최종 진화형은? / 정답 망나뇽",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q07",
+   "kind": "question",
+   "start": 77.738,
+   "end": 90.42,
+   "start_frame": 2332,
+   "duration_frames": 381,
+   "n": 7,
+   "level": "normal",
+   "type": "ghost",
+   "chain_ko": [
+    "고오스",
+    "고우스트",
+    "팬텀"
+   ],
+   "chain_en": [
+    "Gastly",
+    "Haunter",
+    "Gengar"
+   ],
+   "countdown": [
+    80.9,
+    85.9
+   ],
+   "reveal": 85.9,
+   "narration_ko": "7번! 고오스의 최종 진화형은? 정답은 팬텀! 고우스트를 통신교환하면 팬텀이 돼요.",
+   "subtitle_en": "Q7. What is Gastly's final evolution? It's Gengar! Trade Haunter and it becomes Gengar.",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q7: Gastly card, 5-second countdown, reveal Gengar with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "고오스의 최종 진화형은? / 정답 팬텀",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q08",
+   "kind": "question",
+   "start": 90.42,
+   "end": 103.034,
+   "start_frame": 2713,
+   "duration_frames": 378,
+   "n": 8,
+   "level": "normal",
+   "type": "bug",
+   "chain_ko": [
+    "캐터피",
+    "단데기",
+    "버터플"
+   ],
+   "chain_en": [
+    "Caterpie",
+    "Metapod",
+    "Butterfree"
+   ],
+   "countdown": [
+    93.462,
+    98.462
+   ],
+   "reveal": 98.462,
+   "narration_ko": "8번! 캐터피의 최종 진화형은? 정답은 버터플! 단데기를 거쳐 아주 빨리 진화해요.",
+   "subtitle_en": "Q8. What is Caterpie's final evolution? It's Butterfree! It evolves very quickly, by way of Metapod.",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q8: Caterpie card, 5-second countdown, reveal Butterfree with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "캐터피의 최종 진화형은? / 정답 버터플",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q09",
+   "kind": "question",
+   "start": 103.034,
+   "end": 113.145,
+   "start_frame": 3091,
+   "duration_frames": 303,
+   "n": 9,
+   "level": "normal",
+   "type": "poison",
+   "chain_ko": [
+    "뿔충이",
+    "딱충이",
+    "독침붕"
+   ],
+   "chain_en": [
+    "Weedle",
+    "Kakuna",
+    "Beedrill"
+   ],
+   "countdown": [
+    106.168,
+    111.168
+   ],
+   "reveal": 111.168,
+   "narration_ko": "9번! 뿔충이의 최종 진화형은? 정답은 독침붕!",
+   "subtitle_en": "Q9. What is Weedle's final evolution? It's Beedrill!",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q9: Weedle card, 5-second countdown, reveal Beedrill with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "뿔충이의 최종 진화형은? / 정답 독침붕",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q10",
+   "kind": "question",
+   "start": 113.145,
+   "end": 125.859,
+   "start_frame": 3394,
+   "duration_frames": 382,
+   "n": 10,
+   "level": "normal",
+   "type": "fighting",
+   "chain_ko": [
+    "알통몬",
+    "근육몬",
+    "괴력몬"
+   ],
+   "chain_en": [
+    "Machop",
+    "Machoke",
+    "Machamp"
+   ],
+   "countdown": [
+    116.079,
+    121.079
+   ],
+   "reveal": 121.079,
+   "narration_ko": "10번! 알통몬의 최종 진화형은? 정답은 괴력몬! 근육몬을 통신교환하면 괴력몬이 돼요.",
+   "subtitle_en": "Q10. What is Machop's final evolution? It's Machamp! Trade Machoke and it becomes Machamp.",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q10: Machop card, 5-second countdown, reveal Machamp with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "알통몬의 최종 진화형은? / 정답 괴력몬",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "level_hard",
+   "kind": "level",
+   "start": 125.859,
+   "end": 128.145,
+   "start_frame": 3776,
+   "duration_frames": 68,
+   "level": "hard",
+   "narration_ko": "세 번째 단계, 어려움!",
+   "subtitle_en": "Level 3: Hard!",
+   "transition": "sub drop",
+   "camera_motion": "scale pop",
+   "visual_description": "Full-screen HARD level card",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix"
+   ],
+   "overlay_text": "HARD",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh + sub drop",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q11",
+   "kind": "question",
+   "start": 128.145,
+   "end": 138.384,
+   "start_frame": 3844,
+   "duration_frames": 308,
+   "n": 11,
+   "level": "hard",
+   "type": "rock",
+   "chain_ko": [
+    "애버라스",
+    "데기라스",
+    "마기라스"
+   ],
+   "chain_en": [
+    "Larvitar",
+    "Pupitar",
+    "Tyranitar"
+   ],
+   "countdown": [
+    131.341,
+    136.341
+   ],
+   "reveal": 136.341,
+   "narration_ko": "11번! 애버라스의 최종 진화형은? 정답은 마기라스!",
+   "subtitle_en": "Q11. What is Larvitar's final evolution? It's Tyranitar!",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q11: Larvitar card, 5-second countdown, reveal Tyranitar with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "애버라스의 최종 진화형은? / 정답 마기라스",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q12",
+   "kind": "question",
+   "start": 138.384,
+   "end": 151.704,
+   "start_frame": 4152,
+   "duration_frames": 399,
+   "n": 12,
+   "level": "hard",
+   "type": "wing",
+   "chain_ko": [
+    "아공이",
+    "쉘곤",
+    "보만다"
+   ],
+   "chain_en": [
+    "Bagon",
+    "Shelgon",
+    "Salamence"
+   ],
+   "countdown": [
+    141.441,
+    146.441
+   ],
+   "reveal": 146.441,
+   "narration_ko": "12번! 아공이의 최종 진화형은? 정답은 보만다! 하늘을 날고 싶던 아공이가 드디어 날개를 얻어요.",
+   "subtitle_en": "Q12. What is Bagon's final evolution? It's Salamence! Bagon dreamed of flying, and Salamence finally has wings.",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q12: Bagon card, 5-second countdown, reveal Salamence with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "아공이의 최종 진화형은? / 정답 보만다",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q13",
+   "kind": "question",
+   "start": 151.704,
+   "end": 161.721,
+   "start_frame": 4551,
+   "duration_frames": 301,
+   "n": 13,
+   "level": "hard",
+   "type": "steel",
+   "chain_ko": [
+    "메탕",
+    "메탕구",
+    "메타그로스"
+   ],
+   "chain_en": [
+    "Beldum",
+    "Metang",
+    "Metagross"
+   ],
+   "countdown": [
+    154.698,
+    159.698
+   ],
+   "reveal": 159.698,
+   "narration_ko": "13번! 메탕의 최종 진화형은? 정답은 메타그로스!",
+   "subtitle_en": "Q13. What is Beldum's final evolution? It's Metagross!",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q13: Beldum card, 5-second countdown, reveal Metagross with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "메탕의 최종 진화형은? / 정답 메타그로스",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q14",
+   "kind": "question",
+   "start": 161.721,
+   "end": 171.965,
+   "start_frame": 4852,
+   "duration_frames": 307,
+   "n": 14,
+   "level": "hard",
+   "type": "ground",
+   "chain_ko": [
+    "딥상어동",
+    "한바이트",
+    "한카리아스"
+   ],
+   "chain_en": [
+    "Gible",
+    "Gabite",
+    "Garchomp"
+   ],
+   "countdown": [
+    164.917,
+    169.917
+   ],
+   "reveal": 169.917,
+   "narration_ko": "14번! 딥상어동의 최종 진화형은? 정답은 한카리아스!",
+   "subtitle_en": "Q14. What is Gible's final evolution? It's Garchomp!",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q14: Gible card, 5-second countdown, reveal Garchomp with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "딥상어동의 최종 진화형은? / 정답 한카리아스",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q15",
+   "kind": "question",
+   "start": 171.965,
+   "end": 185.352,
+   "start_frame": 5159,
+   "duration_frames": 402,
+   "n": 15,
+   "level": "hard",
+   "type": "aura",
+   "chain_ko": [
+    "리오르",
+    "루카리오"
+   ],
+   "chain_en": [
+    "Riolu",
+    "Lucario"
+   ],
+   "countdown": [
+    175.231,
+    180.231
+   ],
+   "reveal": 180.231,
+   "narration_ko": "15번! 리오르의 최종 진화형은? 정답은 루카리오! 친밀도가 높은 리오르가 낮에 레벨업하면 진화해요.",
+   "subtitle_en": "Q15. What is Riolu's final evolution? It's Lucario! A Riolu with high friendship evolves when it levels up during the day.",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q15: Riolu card, 5-second countdown, reveal Lucario with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "리오르의 최종 진화형은? / 정답 루카리오",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "level_expert",
+   "kind": "level",
+   "start": 185.352,
+   "end": 187.488,
+   "start_frame": 5561,
+   "duration_frames": 64,
+   "level": "expert",
+   "narration_ko": "마지막 단계, 전문가!",
+   "subtitle_en": "Final level: Expert!",
+   "transition": "sub drop",
+   "camera_motion": "scale pop",
+   "visual_description": "Full-screen EXPERT level card",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix"
+   ],
+   "overlay_text": "EXPERT",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh + sub drop",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q16",
+   "kind": "question",
+   "start": 187.488,
+   "end": 197.57,
+   "start_frame": 5625,
+   "duration_frames": 302,
+   "n": 16,
+   "level": "expert",
+   "type": "dark",
+   "chain_ko": [
+    "모노두",
+    "디헤드",
+    "삼삼드래"
+   ],
+   "chain_en": [
+    "Deino",
+    "Zweilous",
+    "Hydreigon"
+   ],
+   "countdown": [
+    190.638,
+    195.638
+   ],
+   "reveal": 195.638,
+   "narration_ko": "16번! 모노두의 최종 진화형은? 정답은 삼삼드래!",
+   "subtitle_en": "Q16. What is Deino's final evolution? It's Hydreigon!",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q16: Deino card, 5-second countdown, reveal Hydreigon with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "모노두의 최종 진화형은? / 정답 삼삼드래",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q17",
+   "kind": "question",
+   "start": 197.57,
+   "end": 210.905,
+   "start_frame": 5927,
+   "duration_frames": 400,
+   "n": 17,
+   "level": "expert",
+   "type": "slime",
+   "chain_ko": [
+    "미끄메라",
+    "미끄네일",
+    "미끄래곤"
+   ],
+   "chain_en": [
+    "Goomy",
+    "Sliggoo",
+    "Goodra"
+   ],
+   "countdown": [
+    200.894,
+    205.894
+   ],
+   "reveal": 205.894,
+   "narration_ko": "17번! 미끄메라의 최종 진화형은? 정답은 미끄래곤! 비 오는 날 레벨업해야 하는 특별한 진화예요.",
+   "subtitle_en": "Q17. What is Goomy's final evolution? It's Goodra! A special evolution: Sliggoo must level up in the rain.",
+   "note": "Hisuian Sliggoo/Goodra exist in Legends: Arceus; standard line used.",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q17: Goomy card, 5-second countdown, reveal Goodra with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "미끄메라의 최종 진화형은? / 정답 미끄래곤",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q18",
+   "kind": "question",
+   "start": 210.905,
+   "end": 221.053,
+   "start_frame": 6327,
+   "duration_frames": 305,
+   "n": 18,
+   "level": "expert",
+   "type": "scale",
+   "chain_ko": [
+    "짜랑꼬",
+    "짜랑고우",
+    "짜랑고우거"
+   ],
+   "chain_en": [
+    "Jangmo-o",
+    "Hakamo-o",
+    "Kommo-o"
+   ],
+   "countdown": [
+    214.038,
+    219.038
+   ],
+   "reveal": 219.038,
+   "narration_ko": "18번! 짜랑꼬의 최종 진화형은? 정답은 짜랑고우거!",
+   "subtitle_en": "Q18. What is Jangmo-o's final evolution? It's Kommo-o!",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q18: Jangmo-o card, 5-second countdown, reveal Kommo-o with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "짜랑꼬의 최종 진화형은? / 정답 짜랑고우거",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q19",
+   "kind": "question",
+   "start": 221.053,
+   "end": 231.16,
+   "start_frame": 6632,
+   "duration_frames": 303,
+   "n": 19,
+   "level": "expert",
+   "type": "phantom",
+   "chain_ko": [
+    "드래꼰",
+    "드래런치",
+    "드래펄트"
+   ],
+   "chain_en": [
+    "Dreepy",
+    "Drakloak",
+    "Dragapult"
+   ],
+   "countdown": [
+    224.178,
+    229.178
+   ],
+   "reveal": 229.178,
+   "narration_ko": "19번! 드래꼰의 최종 진화형은? 정답은 드래펄트!",
+   "subtitle_en": "Q19. What is Dreepy's final evolution? It's Dragapult!",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q19: Dreepy card, 5-second countdown, reveal Dragapult with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "드래꼰의 최종 진화형은? / 정답 드래펄트",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "q20",
+   "kind": "question",
+   "start": 231.16,
+   "end": 241.177,
+   "start_frame": 6935,
+   "duration_frames": 300,
+   "n": 20,
+   "level": "expert",
+   "type": "ice",
+   "chain_ko": [
+    "드니차",
+    "드니꽁",
+    "드닐레이브"
+   ],
+   "chain_en": [
+    "Frigibax",
+    "Arctibax",
+    "Baxcalibur"
+   ],
+   "countdown": [
+    234.168,
+    239.168
+   ],
+   "reveal": 239.168,
+   "narration_ko": "20번! 드니차의 최종 진화형은? 정답은 드닐레이브!",
+   "subtitle_en": "Q20. What is Frigibax's final evolution? It's Baxcalibur!",
+   "note": "",
+   "transition": "whoosh",
+   "camera_motion": "card flip on reveal",
+   "visual_description": "Q20: Frigibax card, 5-second countdown, reveal Baxcalibur with evolution chain",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix",
+    "ep06-quiz-card-vector"
+   ],
+   "overlay_text": "드니차의 최종 진화형은? / 정답 드닐레이브",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh, soft sub pulses x5 (countdown), whoosh + sub drop + shimmer (reveal)",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "outro",
+   "kind": "outro",
+   "start": 241.177,
+   "end": 250.41,
+   "start_frame": 7235,
+   "duration_frames": 277,
+   "scores": [
+    [
+     "0~5",
+     "포켓몬 새싹",
+     "Rookie"
+    ],
+    [
+     "6~10",
+     "포켓몬 트레이너",
+     "Trainer"
+    ],
+    [
+     "11~15",
+     "체육관 관장",
+     "Gym Leader"
+    ],
+    [
+     "16~19",
+     "챔피언",
+     "Champion"
+    ],
+    [
+     "20",
+     "포켓몬 마스터",
+     "Pokémon Master"
+    ]
+   ],
+   "narration_ko": "몇 문제 맞혔나요? 스무 문제 다 맞혔다면 진짜 포켓몬 마스터! 내 점수를 댓글로 남겨 주세요! 다음 편은 포켓몬 타입 상성 퀴즈!",
+   "subtitle_en": "How many did you get? 20 out of 20 makes you a true Pokémon Master! Drop your score in the comments! Next up: the Pokémon Type Matchup Quiz!",
+   "next_ko": "포켓몬 타입 상성 퀴즈",
+   "next_en": "Pokémon Type Matchup Quiz",
+   "transition": "whoosh",
+   "camera_motion": "score rows slide in",
+   "visual_description": "Score categories board + next episode teaser",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix"
+   ],
+   "overlay_text": "내 점수는? / NEXT EPISODE",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "whoosh + rising plucks",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  },
+  {
+   "scene_id": "end",
+   "kind": "end",
+   "start": 250.41,
+   "end": 256.41,
+   "start_frame": 7512,
+   "duration_frames": 180,
+   "narration_ko": "좋아요 구독 꾹꾹! 오빤 레오빠 스타일!",
+   "subtitle_en": "Like and subscribe! LeoPpa style!",
+   "transition": "impact",
+   "camera_motion": "magazine cover build",
+   "visual_description": "Signature magazine-cover ending",
+   "asset_ids": [
+    "common-leo-3d",
+    "common-logo",
+    "font-dohyeon",
+    "font-montserrat",
+    "ep06-mix"
+   ],
+   "overlay_text": "레오빠 LeoPpa / 좋아요 / 구독중 / 알림 설정! / 오빤 레오빠 스타일!",
+   "background_music": "original procedural groove, 112 BPM, Am-F-C-G (scripts/mix_ep06.py)",
+   "sound_effect": "sub drop, soft plucks on like/subscribe, shimmer bell, badge hit",
+   "image_generation_prompt": "N/A: built from original vector graphics in Remotion (no franchise artwork).",
+   "video_generation_prompt": "N/A: motion is rendered in Remotion."
+  }
+ ],
+ "lines": [
+  {
+   "key": "intro1",
+   "ko": "첫 번째 모습만 보고, 최종 진화형을 맞힐 수 있을까요?",
+   "en": "Can you name the final evolution from the first form alone?",
+   "start": 0.15,
+   "dur": 2.926,
+   "end": 3.076
+  },
+  {
+   "key": "intro2",
+   "ko": "쉬움부터 전문가까지 스무 문제! 몇 개 맞히는지 세어 보세요!",
+   "en": "20 questions, from Easy to Expert. Keep count of your score!",
+   "start": 3.326,
+   "dur": 3.777,
+   "end": 7.103
+  },
+  {
+   "key": "level_easy",
+   "ko": "첫 번째 단계, 쉬움!",
+   "en": "Level 1: Easy!",
+   "start": 7.803,
+   "dur": 1.444,
+   "end": 9.247
+  },
+  {
+   "key": "q01_ask",
+   "ko": "1번! 파이리의 최종 진화형은?",
+   "en": "Q1. What is Charmander's final evolution?",
+   "start": 9.947,
+   "dur": 2.55,
+   "end": 12.497
+  },
+  {
+   "key": "q01_answer",
+   "ko": "정답은 리자몽!",
+   "en": "It's Charizard!",
+   "start": 17.947,
+   "dur": 0.948,
+   "end": 18.895
+  },
+  {
+   "key": "q02_ask",
+   "ko": "2번! 꼬부기의 최종 진화형은?",
+   "en": "Q2. What is Squirtle's final evolution?",
+   "start": 19.795,
+   "dur": 2.517,
+   "end": 22.312
+  },
+  {
+   "key": "q02_answer",
+   "ko": "정답은 거북왕!",
+   "en": "It's Blastoise!",
+   "start": 27.762,
+   "dur": 0.937,
+   "end": 28.699
+  },
+  {
+   "key": "q03_ask",
+   "ko": "3번! 이상해씨의 최종 진화형은?",
+   "en": "Q3. What is Bulbasaur's final evolution?",
+   "start": 29.599,
+   "dur": 2.652,
+   "end": 32.251
+  },
+  {
+   "key": "q03_answer",
+   "ko": "정답은 이상해꽃!",
+   "en": "It's Venusaur!",
+   "start": 37.701,
+   "dur": 0.924,
+   "end": 38.625
+  },
+  {
+   "key": "q04_ask",
+   "ko": "4번! 피카츄의 최종 진화형은?",
+   "en": "Q4. What is Pikachu's final evolution?",
+   "start": 39.525,
+   "dur": 2.528,
+   "end": 42.053
+  },
+  {
+   "key": "q04_answer",
+   "ko": "정답은 라이츄! 피카츄는 천둥의돌을 쓰면 라이츄로 진화해요.",
+   "en": "It's Raichu! Pikachu evolves with a Thunder Stone.",
+   "start": 47.503,
+   "dur": 4.175,
+   "end": 51.678
+  },
+  {
+   "key": "q05_ask",
+   "ko": "5번! 잉어킹의 최종 진화형은?",
+   "en": "Q5. What is Magikarp's final evolution?",
+   "start": 52.578,
+   "dur": 2.702,
+   "end": 55.28
+  },
+  {
+   "key": "q05_answer",
+   "ko": "정답은 갸라도스! 약해 보이는 잉어킹이 강한 갸라도스로 변신해요.",
+   "en": "It's Gyarados! The weak-looking Magikarp turns into mighty Gyarados.",
+   "start": 60.73,
+   "dur": 4.257,
+   "end": 64.987
+  },
+  {
+   "key": "level_normal",
+   "ko": "두 번째 단계, 보통!",
+   "en": "Level 2: Normal!",
+   "start": 65.987,
+   "dur": 1.398,
+   "end": 67.385
+  },
+  {
+   "key": "q06_ask",
+   "ko": "6번! 미뇽의 최종 진화형은?",
+   "en": "Q6. What is Dratini's final evolution?",
+   "start": 68.085,
+   "dur": 2.578,
+   "end": 70.663
+  },
+  {
+   "key": "q06_answer",
+   "ko": "정답은 망나뇽!",
+   "en": "It's Dragonite!",
+   "start": 76.113,
+   "dur": 0.925,
+   "end": 77.038
+  },
+  {
+   "key": "q07_ask",
+   "ko": "7번! 고오스의 최종 진화형은?",
+   "en": "Q7. What is Gastly's final evolution?",
+   "start": 77.938,
+   "dur": 2.762,
+   "end": 80.7
+  },
+  {
+   "key": "q07_answer",
+   "ko": "정답은 팬텀! 고우스트를 통신교환하면 팬텀이 돼요.",
+   "en": "It's Gengar! Trade Haunter and it becomes Gengar.",
+   "start": 86.15,
+   "dur": 3.57,
+   "end": 89.72
+  },
+  {
+   "key": "q08_ask",
+   "ko": "8번! 캐터피의 최종 진화형은?",
+   "en": "Q8. What is Caterpie's final evolution?",
+   "start": 90.62,
+   "dur": 2.642,
+   "end": 93.262
+  },
+  {
+   "key": "q08_answer",
+   "ko": "정답은 버터플! 단데기를 거쳐 아주 빨리 진화해요.",
+   "en": "It's Butterfree! It evolves very quickly, by way of Metapod.",
+   "start": 98.712,
+   "dur": 3.622,
+   "end": 102.334
+  },
+  {
+   "key": "q09_ask",
+   "ko": "9번! 뿔충이의 최종 진화형은?",
+   "en": "Q9. What is Weedle's final evolution?",
+   "start": 103.234,
+   "dur": 2.734,
+   "end": 105.968
+  },
+  {
+   "key": "q09_answer",
+   "ko": "정답은 독침붕!",
+   "en": "It's Beedrill!",
+   "start": 111.418,
+   "dur": 1.027,
+   "end": 112.445
+  },
+  {
+   "key": "q10_ask",
+   "ko": "10번! 알통몬의 최종 진화형은?",
+   "en": "Q10. What is Machop's final evolution?",
+   "start": 113.345,
+   "dur": 2.534,
+   "end": 115.879
+  },
+  {
+   "key": "q10_answer",
+   "ko": "정답은 괴력몬! 근육몬을 통신교환하면 괴력몬이 돼요.",
+   "en": "It's Machamp! Trade Machoke and it becomes Machamp.",
+   "start": 121.329,
+   "dur": 3.83,
+   "end": 125.159
+  },
+  {
+   "key": "level_hard",
+   "ko": "세 번째 단계, 어려움!",
+   "en": "Level 3: Hard!",
+   "start": 126.159,
+   "dur": 1.486,
+   "end": 127.645
+  },
+  {
+   "key": "q11_ask",
+   "ko": "11번! 애버라스의 최종 진화형은?",
+   "en": "Q11. What is Larvitar's final evolution?",
+   "start": 128.345,
+   "dur": 2.796,
+   "end": 131.141
+  },
+  {
+   "key": "q11_answer",
+   "ko": "정답은 마기라스!",
+   "en": "It's Tyranitar!",
+   "start": 136.591,
+   "dur": 1.093,
+   "end": 137.684
+  },
+  {
+   "key": "q12_ask",
+   "ko": "12번! 아공이의 최종 진화형은?",
+   "en": "Q12. What is Bagon's final evolution?",
+   "start": 138.584,
+   "dur": 2.657,
+   "end": 141.241
+  },
+  {
+   "key": "q12_answer",
+   "ko": "정답은 보만다! 하늘을 날고 싶던 아공이가 드디어 날개를 얻어요.",
+   "en": "It's Salamence! Bagon dreamed of flying, and Salamence finally has wings.",
+   "start": 146.691,
+   "dur": 4.313,
+   "end": 151.004
+  },
+  {
+   "key": "q13_ask",
+   "ko": "13번! 메탕의 최종 진화형은?",
+   "en": "Q13. What is Beldum's final evolution?",
+   "start": 151.904,
+   "dur": 2.594,
+   "end": 154.498
+  },
+  {
+   "key": "q13_answer",
+   "ko": "정답은 메타그로스!",
+   "en": "It's Metagross!",
+   "start": 159.948,
+   "dur": 1.073,
+   "end": 161.021
+  },
+  {
+   "key": "q14_ask",
+   "ko": "14번! 딥상어동의 최종 진화형은?",
+   "en": "Q14. What is Gible's final evolution?",
+   "start": 161.921,
+   "dur": 2.796,
+   "end": 164.717
+  },
+  {
+   "key": "q14_answer",
+   "ko": "정답은 한카리아스!",
+   "en": "It's Garchomp!",
+   "start": 170.167,
+   "dur": 1.098,
+   "end": 171.265
+  },
+  {
+   "key": "q15_ask",
+   "ko": "15번! 리오르의 최종 진화형은?",
+   "en": "Q15. What is Riolu's final evolution?",
+   "start": 172.165,
+   "dur": 2.866,
+   "end": 175.031
+  },
+  {
+   "key": "q15_answer",
+   "ko": "정답은 루카리오! 친밀도가 높은 리오르가 낮에 레벨업하면 진화해요.",
+   "en": "It's Lucario! A Riolu with high friendship evolves when it levels up during the day.",
+   "start": 180.481,
+   "dur": 4.171,
+   "end": 184.652
+  },
+  {
+   "key": "level_expert",
+   "ko": "마지막 단계, 전문가!",
+   "en": "Final level: Expert!",
+   "start": 185.652,
+   "dur": 1.336,
+   "end": 186.988
+  },
+  {
+   "key": "q16_ask",
+   "ko": "16번! 모노두의 최종 진화형은?",
+   "en": "Q16. What is Deino's final evolution?",
+   "start": 187.688,
+   "dur": 2.75,
+   "end": 190.438
+  },
+  {
+   "key": "q16_answer",
+   "ko": "정답은 삼삼드래!",
+   "en": "It's Hydreigon!",
+   "start": 195.888,
+   "dur": 0.982,
+   "end": 196.87
+  },
+  {
+   "key": "q17_ask",
+   "ko": "17번! 미끄메라의 최종 진화형은?",
+   "en": "Q17. What is Goomy's final evolution?",
+   "start": 197.77,
+   "dur": 2.924,
+   "end": 200.694
+  },
+  {
+   "key": "q17_answer",
+   "ko": "정답은 미끄래곤! 비 오는 날 레벨업해야 하는 특별한 진화예요.",
+   "en": "It's Goodra! A special evolution: Sliggoo must level up in the rain.",
+   "start": 206.144,
+   "dur": 4.061,
+   "end": 210.205
+  },
+  {
+   "key": "q18_ask",
+   "ko": "18번! 짜랑꼬의 최종 진화형은?",
+   "en": "Q18. What is Jangmo-o's final evolution?",
+   "start": 211.105,
+   "dur": 2.733,
+   "end": 213.838
+  },
+  {
+   "key": "q18_answer",
+   "ko": "정답은 짜랑고우거!",
+   "en": "It's Kommo-o!",
+   "start": 219.288,
+   "dur": 1.065,
+   "end": 220.353
+  },
+  {
+   "key": "q19_ask",
+   "ko": "19번! 드래꼰의 최종 진화형은?",
+   "en": "Q19. What is Dreepy's final evolution?",
+   "start": 221.253,
+   "dur": 2.725,
+   "end": 223.978
+  },
+  {
+   "key": "q19_answer",
+   "ko": "정답은 드래펄트!",
+   "en": "It's Dragapult!",
+   "start": 229.428,
+   "dur": 1.032,
+   "end": 230.46
+  },
+  {
+   "key": "q20_ask",
+   "ko": "20번! 드니차의 최종 진화형은?",
+   "en": "Q20. What is Frigibax's final evolution?",
+   "start": 231.36,
+   "dur": 2.608,
+   "end": 233.968
+  },
+  {
+   "key": "q20_answer",
+   "ko": "정답은 드닐레이브!",
+   "en": "It's Baxcalibur!",
+   "start": 239.418,
+   "dur": 1.059,
+   "end": 240.477
+  },
+  {
+   "key": "outro1",
+   "ko": "몇 문제 맞혔나요? 스무 문제 다 맞혔다면 진짜 포켓몬 마스터!",
+   "en": "How many did you get? 20 out of 20 makes you a true Pokémon Master!",
+   "start": 241.477,
+   "dur": 3.899,
+   "end": 245.376
+  },
+  {
+   "key": "outro2",
+   "ko": "내 점수를 댓글로 남겨 주세요! 다음 편은 포켓몬 타입 상성 퀴즈!",
+   "en": "Drop your score in the comments! Next up: the Pokémon Type Matchup Quiz!",
+   "start": 245.626,
+   "dur": 4.284,
+   "end": 249.91
+  },
+  {
+   "key": "end",
+   "ko": "좋아요 구독 꾹꾹! 오빤 레오빠 스타일!",
+   "en": "Like and subscribe! LeoPpa style!",
+   "start": 250.71,
+   "dur": 2.918,
+   "end": 253.628
+  }
+ ]
+}
