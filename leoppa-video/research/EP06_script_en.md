@@ -1,0 +1,51 @@
+# EP06 Pokémon Evolution Quiz Full Script (English)
+
+- `00:00:00` Can you name the final evolution from the first form alone?
+- `00:00:03` 20 questions, from Easy to Expert. Keep count of your score!
+- `00:00:07` Level 1: Easy!
+- `00:00:09` Q1. What is Charmander's final evolution?
+- `00:00:17` It's Charizard!
+- `00:00:19` Q2. What is Squirtle's final evolution?
+- `00:00:27` It's Blastoise!
+- `00:00:29` Q3. What is Bulbasaur's final evolution?
+- `00:00:37` It's Venusaur!
+- `00:00:39` Q4. What is Pikachu's final evolution?
+- `00:00:47` It's Raichu! Pikachu evolves with a Thunder Stone.
+- `00:00:52` Q5. What is Magikarp's final evolution?
+- `00:01:00` It's Gyarados! The weak-looking Magikarp turns into mighty Gyarados.
+- `00:01:05` Level 2: Normal!
+- `00:01:08` Q6. What is Dratini's final evolution?
+- `00:01:16` It's Dragonite!
+- `00:01:17` Q7. What is Gastly's final evolution?
+- `00:01:26` It's Gengar! Trade Haunter and it becomes Gengar.
+- `00:01:30` Q8. What is Caterpie's final evolution?
+- `00:01:38` It's Butterfree! It evolves very quickly, by way of Metapod.
+- `00:01:43` Q9. What is Weedle's final evolution?
+- `00:01:51` It's Beedrill!
+- `00:01:53` Q10. What is Machop's final evolution?
+- `00:02:01` It's Machamp! Trade Machoke and it becomes Machamp.
+- `00:02:06` Level 3: Hard!
+- `00:02:08` Q11. What is Larvitar's final evolution?
+- `00:02:16` It's Tyranitar!
+- `00:02:18` Q12. What is Bagon's final evolution?
+- `00:02:26` It's Salamence! Bagon dreamed of flying, and Salamence finally has wings.
+- `00:02:31` Q13. What is Beldum's final evolution?
+- `00:02:39` It's Metagross!
+- `00:02:41` Q14. What is Gible's final evolution?
+- `00:02:50` It's Garchomp!
+- `00:02:52` Q15. What is Riolu's final evolution?
+- `00:03:00` It's Lucario! A Riolu with high friendship evolves when it levels up during the day.
+- `00:03:05` Final level: Expert!
+- `00:03:07` Q16. What is Deino's final evolution?
+- `00:03:15` It's Hydreigon!
+- `00:03:17` Q17. What is Goomy's final evolution?
+- `00:03:26` It's Goodra! A special evolution: Sliggoo must level up in the rain.
+- `00:03:31` Q18. What is Jangmo-o's final evolution?
+- `00:03:39` It's Kommo-o!
+- `00:03:41` Q19. What is Dreepy's final evolution?
+- `00:03:49` It's Dragapult!
+- `00:03:51` Q20. What is Frigibax's final evolution?
+- `00:03:59` It's Baxcalibur!
+- `00:04:01` How many did you get? 20 out of 20 makes you a true Pokémon Master!
+- `00:04:05` Drop your score in the comments! Next up: the Pokémon Type Matchup Quiz!
+- `00:04:10` Like and subscribe! LeoPpa style!
