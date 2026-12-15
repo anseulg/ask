@@ -205,28 +205,36 @@ const End: React.FC<{s: Scene}> = ({s}) => {
   const zoom = 1 + ease(f, 0, 150) * 0.02;
   return (
     <AbsoluteFill style={{background: C.ink}}>
-      {/* channel-owned magazine cover art (cream panel + red cover with 3D Leo) */}
-      <Img src={staticFile('assets/common/magazine-cover-16x9.jpg')} style={{position: 'absolute', inset: 0, width: 1920, height: 1080, transform: `scale(${zoom})`, transformOrigin: '1300px 450px'}} />
-      {/* cover headlines: fill the empty top of the cream panel (x=380~860, y=110~345) */}
-      <div style={{position: 'absolute', left: 386, top: 112, opacity: ease(f, 0, 10)}}>
-        <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
-          <div style={{background: C.mag, color: C.white, fontFamily: EN, fontSize: 20, letterSpacing: 3, padding: '4px 12px'}}>COVER STORY</div>
-          <div style={{fontFamily: EN, fontSize: 18, color: '#6b6b6b', letterSpacing: 2}}>EP06 POKÉMON QUIZ</div>
+      {/* channel-owned magazine cover art, re-laid out wide: cream x0~1010 + lime divider + red panel with Leo (scripts/build_end_bg.py) */}
+      <Img src={staticFile('assets/common/end-bg.png')} style={{position: 'absolute', inset: 0, width: 1920, height: 1080, transform: `scale(${zoom})`, transformOrigin: '1480px 430px'}} />
+      <div style={{position: 'absolute', right: 60, top: 56, fontFamily: EN, fontSize: 30, color: C.white, letterSpacing: 2}}>@leoppa_kr</div>
+      {/* cover headline, top-left of the cream panel */}
+      <div style={{position: 'absolute', left: 118, top: 92, opacity: ease(f, 0, 10)}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
+          <div style={{background: C.mag, color: C.white, fontFamily: EN, fontSize: 22, letterSpacing: 3, padding: '5px 14px'}}>COVER STORY</div>
+          <div style={{fontFamily: EN, fontSize: 22, color: '#6b6b6b', letterSpacing: 3}}>EP06 POKÉMON QUIZ</div>
         </div>
-        <div style={{fontFamily: KO, fontSize: 66, color: C.ink, lineHeight: 1.08, marginTop: 14}}>진화 퀴즈 <span style={{color: C.mag}}>20문제</span></div>
-        <div style={{fontFamily: KO, fontSize: 66, color: C.ink, lineHeight: 1.08}}>끝까지 완주!</div>
-        <div style={{fontFamily: EN, fontSize: 19, color: '#6b6b6b', letterSpacing: 2, marginTop: 10}}>EASY  NORMAL  HARD  EXPERT</div>
+        <div style={{fontFamily: KO, fontSize: 72, color: C.ink, lineHeight: 1.05, marginTop: 16}}>진화 퀴즈 <span style={{color: C.mag}}>20문제</span>, 끝까지 완주!</div>
+        <div style={{display: 'flex', gap: 12, marginTop: 18}}>
+          {[['EASY', C.lime, C.ink], ['NORMAL', C.blue, C.white], ['HARD', C.gold, C.ink], ['EXPERT', C.red, C.white]].map(([t, bg, fg], i) => (
+            <div key={t} style={{background: bg, color: fg, fontFamily: EN, fontSize: 22, letterSpacing: 2, padding: '6px 16px', borderRadius: 8, transform: `scale(${pop(f, 4 + i * 3, 8)})`}}>{t}</div>))}
+        </div>
       </div>
-      <div style={{position: 'absolute', left: 1700, top: 112, fontFamily: EN, fontSize: 28, color: C.white, letterSpacing: 2}}>@leoppa_kr</div>
-      {/* cover the small tagline line so the buttons sit on clean paper */}
-      <div style={{position: 'absolute', left: 360, top: 700, width: 518, height: 162, background: 'rgb(246,239,223)'}} />
-      <div style={{position: 'absolute', left: 403, top: 720, display: 'flex', gap: 20}}>
-        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, width: 220, height: 66, background: like ? C.lime : C.ink, color: like ? C.navy : C.white, fontFamily: KO, fontSize: 34, borderRadius: 40, transform: `scale(${like ? pop(f, 21, 8) : 1})`}}><Thumb on={like} />좋아요</div>
-        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, width: 220, height: 66, background: sub ? C.ink : C.red, color: C.white, fontFamily: KO, fontSize: 34, borderRadius: 40, transform: `scale(${sub ? pop(f, 42, 8) : 1})`}}>
+      {/* stat block, right of the logo */}
+      <div style={{position: 'absolute', left: 700, top: 430, width: 260, textAlign: 'center', opacity: ease(f, 8, 18)}}>
+        <div style={{fontFamily: EN, fontSize: 180, color: C.mag, lineHeight: 0.9}}>20</div>
+        <div style={{fontFamily: EN, fontSize: 26, color: C.ink, letterSpacing: 6, marginTop: 8}}>QUESTIONS</div>
+        <div style={{height: 4, width: 90, background: C.lime, margin: '14px auto'}} />
+        <div style={{fontFamily: EN, fontSize: 22, color: '#6b6b6b', letterSpacing: 5}}>4 LEVELS</div>
+      </div>
+      {/* like / subscribe / bell row, spread across the cream panel */}
+      <div style={{position: 'absolute', left: 118, top: 742, display: 'flex', gap: 24}}>
+        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, width: 250, height: 72, background: like ? C.lime : C.ink, color: like ? C.navy : C.white, fontFamily: KO, fontSize: 36, borderRadius: 40, transform: `scale(${like ? pop(f, 21, 8) : 1})`}}><Thumb on={like} />좋아요</div>
+        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, width: 250, height: 72, background: sub ? C.ink : C.red, color: C.white, fontFamily: KO, fontSize: 36, borderRadius: 40, transform: `scale(${sub ? pop(f, 42, 8) : 1})`}}>
           {sub ? <><Bell />구독중<Check /></> : '구독'}</div>
       </div>
-      {like && <div style={{position: 'absolute', left: 318, top: 698, transform: `rotate(-10deg) scale(${pop(f, 21, 8)})`, background: C.gold, color: C.ink, fontFamily: KO, fontSize: 34, padding: '2px 14px', borderRadius: 10}}>꾹!</div>}
-      {bell && <div style={{position: 'absolute', left: 673, top: 800, transform: `rotate(3deg) scale(${pop(f, 63, 8)})`, background: C.ink, color: C.lime, fontFamily: KO, fontSize: 32, padding: '2px 18px', borderRadius: 10}}>알림 설정!</div>}
+      {like && <div style={{position: 'absolute', left: 92, top: 718, transform: `rotate(-10deg) scale(${pop(f, 21, 8)})`, background: C.gold, color: C.ink, fontFamily: KO, fontSize: 34, padding: '2px 14px', borderRadius: 10}}>꾹!</div>}
+      {bell && <div style={{position: 'absolute', left: 690, top: 752, transform: `rotate(3deg) scale(${pop(f, 63, 8)})`, background: C.ink, color: C.lime, fontFamily: KO, fontSize: 36, padding: '4px 22px', borderRadius: 10}}>알림 설정!</div>}
       {/* barcode bar: starts at y=862, all content above the y=950 UI line, black fill to the bottom */}
       <div style={{position: 'absolute', left: 0, right: 0, top: 862, bottom: 0, background: C.ink, borderTop: `4px solid ${C.lime}`}}>
         <div style={{position: 'absolute', left: 110, top: 12, width: 200, height: 66, background: C.cream, padding: '6px 10px', boxSizing: 'border-box'}}>
