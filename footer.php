@@ -1,13 +1,5 @@
-<footer>
-	<div class="container">
-		Footer
-		<div
-		  class="fb-like"
-		  data-share="true"
-		  data-width="450"
-		  data-show-faces="true">
-		</div>
-	</div>
+<footer class="site-footer">
+	<div class="wrap">PM과정 실습 · PM Camp</div>
 </footer>
 </body>
 </html>
