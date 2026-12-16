@@ -1,0 +1,7 @@
+1
+00:00:03,000 --> 00:00:04,750
+That's the LeoPpa style!
+
+2
+00:00:04,750 --> 00:00:06,600
+See you in the next video!
