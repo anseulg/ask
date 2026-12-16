@@ -1,0 +1,196 @@
+1
+00:00:00,150 --> 00:00:03,376
+Can you name the final evolution from the first form alone?
+
+2
+00:00:03,326 --> 00:00:07,403
+20 questions, from Easy to Expert. Keep count of your score!
+
+3
+00:00:07,803 --> 00:00:09,547
+Level 1: Easy!
+
+4
+00:00:09,947 --> 00:00:12,797
+Q1. What is Charmander's final evolution?
+
+5
+00:00:17,947 --> 00:00:19,195
+It's Charizard!
+
+6
+00:00:19,795 --> 00:00:22,612
+Q2. What is Squirtle's final evolution?
+
+7
+00:00:27,762 --> 00:00:28,999
+It's Blastoise!
+
+8
+00:00:29,599 --> 00:00:32,551
+Q3. What is Bulbasaur's final evolution?
+
+9
+00:00:37,701 --> 00:00:38,925
+It's Venusaur!
+
+10
+00:00:39,525 --> 00:00:42,353
+Q4. What is Pikachu's final evolution?
+
+11
+00:00:47,503 --> 00:00:51,978
+It's Raichu! Pikachu evolves with a Thunder Stone.
+
+12
+00:00:52,578 --> 00:00:55,580
+Q5. What is Magikarp's final evolution?
+
+13
+00:01:00,730 --> 00:01:05,287
+It's Gyarados! The weak-looking Magikarp turns into mighty Gyarados.
+
+14
+00:01:05,987 --> 00:01:07,685
+Level 2: Normal!
+
+15
+00:01:08,085 --> 00:01:10,963
+Q6. What is Dratini's final evolution?
+
+16
+00:01:16,113 --> 00:01:17,338
+It's Dragonite!
+
+17
+00:01:17,938 --> 00:01:21,000
+Q7. What is Gastly's final evolution?
+
+18
+00:01:26,150 --> 00:01:30,020
+It's Gengar! Trade Haunter and it becomes Gengar.
+
+19
+00:01:30,620 --> 00:01:33,562
+Q8. What is Caterpie's final evolution?
+
+20
+00:01:38,712 --> 00:01:42,634
+It's Butterfree! It evolves very quickly, by way of Metapod.
+
+21
+00:01:43,234 --> 00:01:46,268
+Q9. What is Weedle's final evolution?
+
+22
+00:01:51,418 --> 00:01:52,745
+It's Beedrill!
+
+23
+00:01:53,345 --> 00:01:56,179
+Q10. What is Machop's final evolution?
+
+24
+00:02:01,329 --> 00:02:05,459
+It's Machamp! Trade Machoke and it becomes Machamp.
+
+25
+00:02:06,159 --> 00:02:07,945
+Level 3: Hard!
+
+26
+00:02:08,345 --> 00:02:11,441
+Q11. What is Larvitar's final evolution?
+
+27
+00:02:16,591 --> 00:02:17,984
+It's Tyranitar!
+
+28
+00:02:18,584 --> 00:02:21,541
+Q12. What is Bagon's final evolution?
+
+29
+00:02:26,691 --> 00:02:31,304
+It's Salamence! Bagon dreamed of flying, and Salamence finally has wings.
+
+30
+00:02:31,904 --> 00:02:34,798
+Q13. What is Beldum's final evolution?
+
+31
+00:02:39,948 --> 00:02:41,321
+It's Metagross!
+
+32
+00:02:41,921 --> 00:02:45,017
+Q14. What is Gible's final evolution?
+
+33
+00:02:50,167 --> 00:02:51,565
+It's Garchomp!
+
+34
+00:02:52,165 --> 00:02:55,331
+Q15. What is Riolu's final evolution?
+
+35
+00:03:00,481 --> 00:03:04,952
+It's Lucario! A Riolu with high friendship evolves when it levels up during the day.
+
+36
+00:03:05,652 --> 00:03:07,288
+Final level: Expert!
+
+37
+00:03:07,688 --> 00:03:10,738
+Q16. What is Deino's final evolution?
+
+38
+00:03:15,888 --> 00:03:17,170
+It's Hydreigon!
+
+39
+00:03:17,770 --> 00:03:20,994
+Q17. What is Goomy's final evolution?
+
+40
+00:03:26,144 --> 00:03:30,505
+It's Goodra! A special evolution: Sliggoo must level up in the rain.
+
+41
+00:03:31,105 --> 00:03:34,138
+Q18. What is Jangmo-o's final evolution?
+
+42
+00:03:39,288 --> 00:03:40,653
+It's Kommo-o!
+
+43
+00:03:41,253 --> 00:03:44,278
+Q19. What is Dreepy's final evolution?
+
+44
+00:03:49,428 --> 00:03:50,760
+It's Dragapult!
+
+45
+00:03:51,360 --> 00:03:54,268
+Q20. What is Frigibax's final evolution?
+
+46
+00:03:59,418 --> 00:04:00,777
+It's Baxcalibur!
+
+47
+00:04:01,477 --> 00:04:05,676
+How many did you get? 20 out of 20 makes you a true Pokémon Master!
+
+48
+00:04:05,626 --> 00:04:10,210
+Drop your score in the comments! Next up: the Pokémon Type Matchup Quiz!
+
+49
+00:04:10,710 --> 00:04:13,928
+Like and subscribe! LeoPpa style!
+

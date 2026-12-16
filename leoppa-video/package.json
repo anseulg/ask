@@ -1,0 +1,20 @@
+{
+  "name": "leoppa-video",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "preview:ep06": "remotion render src/index.ts EP06 output/EP06_preview.mp4 --frames=0-899 --codec=h264",
+    "render:ep06": "remotion render src/index.ts EP06 output/EP06_final.mp4 --codec=h264",
+    "render:outro": "remotion render src/index.ts Outro-Christmas output/Outro_raw.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --color-space=bt709 --audio-codec=aac --audio-bitrate=192k && ffmpeg -y -loglevel error -i output/Outro_raw.mp4 -c copy -movflags +faststart output/LeoPpa_Christmas_Outro_20s.mp4 && rm output/Outro_raw.mp4"
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "@remotion/cli": "^4.0.549",
+    "@types/react": "^18.3.32",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.549",
+    "typescript": "^7.0.2"
+  }
+}

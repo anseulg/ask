@@ -1,0 +1,7 @@
+node_modules/
+output/
+public/audio/**/*.wav
+public/audio/**/*.mp3
+
+# Real photos of family members (privacy: this repo is public). Rebuild with scripts/build_outro_assets.py
+public/assets/outro/leo-photo-cutout.png
